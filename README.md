@@ -78,3 +78,20 @@ If the function is not configured, the page clearly switches to **LOCAL PREVIEW*
 - `sql-injection-lab.html` compares vulnerable and secure SQL handling in a controlled simulation.
 - Demonstrates input validation, parameterized queries, prepared statements, and secure database access.
 - The page does not connect to or attack a real database.
+
+
+## Assignment 9
+- `assignment9.html` — Phishing URL research paper, 10-model comparison, CBSE proposed algorithm, robustness testing, and reproducibility downloads.
+
+
+## V25.10 — Lab 4 and lab design refresh
+Added Lab 4 using the newer 32-page completed report; updated all four networking lab layouts, navigation, evidence galleries and Jovens AI knowledge. This site displays recorded results; no scanning runs in the browser. Selected screenshots may show private-network addresses and device identifiers. Review before public deployment.
+
+### V25.13 — Lab 5: Password Cracking
+Added a report page with the supplied results, three-experiment comparison, evidence gallery and original source downloads. The report does not document a Step 12 result. No live password recovery is performed.
+
+
+## Version 25.14 — Assignment 11
+- Added `assignment11.html`, linked from every page.
+- Replaced the older linked PDF in Assignment 9 and 10 with the current six-page paper. Earlier experimental dashboards remain clearly labeled as historical.
+- Includes publication figures, CSV metrics, assignment guidelines, and experiment packages.

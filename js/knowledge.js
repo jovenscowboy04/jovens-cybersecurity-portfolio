@@ -116,6 +116,26 @@ const PORTFOLIO_KNOWLEDGE = {
     zeroTrust: {
       title: "Zero Trust Architecture",
       explanation: "The security model based on the principle of 'Never Trust, Always Verify'. Every access request—regardless of whether it originates inside or outside the network perimeter—must be authenticated, authorized, and continuously validated before access is granted."
+    },
+    dosDdos: {
+      title: "DoS vs. DDoS",
+      explanation: "A denial-of-service (DoS) attack tries to make a service unavailable by overwhelming or exhausting resources from one main source. A distributed denial-of-service (DDoS) attack uses many systems at the same time, often a botnet, which makes the malicious traffic harder to filter. Defensive controls include monitoring, rate limiting, traffic filtering, CDN/DDoS protection, redundancy, and incident response."
+    },
+    sqlInjection: {
+      title: "SQL Injection",
+      explanation: "SQL injection happens when untrusted input is combined directly with a database query and changes the intended SQL logic. The main defense is parameterized queries or prepared statements, supported by input validation, least-privilege database accounts, secure error handling, and logging."
+    },
+    xss: {
+      title: "Cross-Site Scripting (XSS)",
+      explanation: "XSS occurs when untrusted content is rendered as executable script in a user's browser. Defenses include context-appropriate output encoding, safe DOM APIs, input validation, Content Security Policy, and avoiding dangerous HTML injection patterns."
+    },
+    incidentResponse: {
+      title: "What To Do If You Suspect a Compromise",
+      explanation: "Disconnect or isolate the affected device when practical, avoid deleting evidence, record what you observed, run trusted security scans, install updates, change important passwords from a known-clean device, enable MFA, review account sessions, and contact the appropriate IT or security team. For serious incidents, preserve evidence and follow the organization's incident-response process."
+    },
+    suspiciousWebsite: {
+      title: "Suspicious Website Checks",
+      explanation: "Check the exact domain spelling, HTTPS certificate warnings, unexpected redirects, unrealistic offers, urgent credential requests, copied branding, and unusual payment or download requests. Do not rely on the padlock alone; verify the domain and navigate to important services using a known bookmark or manually typed address."
     }
   },
 
@@ -154,6 +174,44 @@ const PORTFOLIO_KNOWLEDGE = {
       url: "assignment6.html",
       title: "Assignment 6 - XSS Security & AI Research",
       description: "A controlled XSS security lab plus a research-oriented phishing detection experiment comparing a baseline Logistic Regression model with imbalance-aware improved methods."
+    },
+    assignment7: {
+      url: "assignment7.html",
+      title: "Assignment 7 - DoS/DDoS & Website Availability",
+      description: "A safe public-dataset investigation using CIC-DDoS2019 to explain DoS/DDoS attacks, traffic-volume patterns, anomaly detection, and defensive controls that support website availability."
+    },
+    assignment8: {
+      url: "assignment8.html",
+      title: "Assignment 8 - Intrusion Detection & AI Website Control",
+      description: "A browser-local security monitoring dashboard combined with Jovens AI natural-language and voice controls for authorized website actions and cybersecurity education."
+    },
+    assignment11: {
+      url: "assignment11.html",
+      title: "Assignment 11 - Research Paper & Cross-Dataset Evaluation",
+      description: "Six-page IEEE phishing URL research paper, dataset bias, domain-grouped evaluation, external generalization and statistical comparisons."
+    },
+    assignment9: {
+      url: "assignment9.html",
+      title: "Assignment 9 - Phishing Research & Model Comparison",
+      description: "A real 10-model phishing URL classification experiment with a class-balanced stacking ensemble, robustness tests, academic related work, charts, and reproducible results."
+    },
+    lab1IdentitySecurity: {
+      url: "lab1-identity-security.html",
+      title: "Lab 1 - Identity & Security",
+      description: "A Windows TCP/IP networking lab using ipconfig, ping, tracert, and ARP to examine IP configuration, routing, connectivity, DHCP, and address resolution."
+    },
+    lab5PasswordCracking: {
+      url: "lab5-password-cracking.html", title: "Lab 5 - Password Cracking",
+      description: "Reported results from three authorized synthetic password-security experiments and defensive lessons."
+    },
+    lab4PortScanning: {
+      url: "lab4-port-scanning-vulnerabilities.html", title: "Lab 4 - Port Scanning & System Vulnerability",
+      description: "Nmap discovery and TCP scans, Wireshark analysis, CVE research, Windows audit policies and Nessus findings."
+    },
+    lab3NetworkTransport: {
+      url: "lab3-network-transport-applications.html",
+      title: "Lab 3 - Network Transport & Applications",
+      description: "A Wireshark-based networking lab examining ARP, ICMP, DNS over UDP, TCP headers, Telnet/SSH/SFTP connection attempts, HTTPS/TLS traffic, and email security concepts."
     },
     sqlInjectionLab: {
       url: "sql-injection-lab.html",
@@ -278,6 +336,106 @@ function findPortfolioAnswer(rawQuery) {
     return {
       answer: "Jovens' **Assignment 6** combines two security research components. The XSS section safely demonstrates input validation, output encoding, and secure handling of user-generated content without executing submitted code. The AI research section uses the phishing URL dataset to compare a simple Logistic Regression baseline with expanded, class-balanced Logistic Regression and Random Forest methods under the same stratified test split. It also includes an ablation test and discusses why strong dataset signals limit real-world generalization.",
       category: "assignment6"
+    };
+  }
+
+  if (/\b(go to|take me to|navigate to|open|show me|visit|switch to)\b.*(assignment 7|ddos|dos attack|website availability|availability lab)/i.test(query) || query === "assignment 7" || query === "ddos") {
+    return {
+      answer: "Opening Jovens' **Assignment 7: DoS/DDoS & Website Availability** page.",
+      action: "navigate",
+      actionData: { url: "assignment7.html", pageName: "DoS/DDoS & Website Availability" },
+      category: "navigation"
+    };
+  }
+
+  if (/\b(assignment 7|website availability|cic-ddos2019|network traffic anomaly)\b/i.test(query)) {
+    return {
+      answer: "Jovens' **Assignment 7** uses the public CIC-DDoS2019 dataset to compare benign and DDoS traffic patterns, discuss traffic volume and abnormal behavior, and explain how statistical analysis, anomaly detection, and machine learning can support defensive detection. The page also connects detection to rate limiting, filtering, CDN/DDoS protection, monitoring, and website availability. No live attack traffic is generated.",
+      category: "assignment7"
+    };
+  }
+
+  if (/\b(go to|take me to|navigate to|open|show me|visit|switch to)\b.*(assignment 8|intrusion detection|security dashboard|security monitoring|ai control)/i.test(query) || query === "assignment 8" || query === "security dashboard") {
+    return {
+      answer: "Opening Jovens' **Assignment 8: Intrusion Detection & AI Website Control** page.",
+      action: "navigate",
+      actionData: { url: "assignment8.html", pageName: "Assignment 8" },
+      category: "navigation"
+    };
+  }
+
+  if (/\b(assignment 8|intrusion detection|security monitoring|security dashboard|threat level|failed login|suspicious ip|website control|voice command)\b/i.test(query)) {
+    return {
+      answer: "Jovens' **Assignment 8** combines a browser-local security monitoring dashboard with **Jovens AI**. The dashboard summarizes login attempts, failed logins, safe synthetic suspicious-IP events, detected attack patterns, security events, and a calculated threat level. Jovens AI supports typed and voice commands for authorized website actions such as changing appearance, playing the cybersecurity training video, navigating pages, and demonstrating safe suspicious-event detection. The dashboard does not collect real visitor IP addresses or monitor external networks.",
+      category: "assignment8"
+    };
+  }
+
+
+  if (/\b(go to|take me to|navigate to|open|show me|visit|switch to)\b.*(assignment 11|research paper|cross-dataset|phishing research|cbse)/i.test(query) && !/assignment 9/i.test(query) || query === "assignment 11") {
+    return {answer: "Opening Assignment 11: Research Paper & Cross-Dataset Evaluation.", action: "navigate", actionData: {url: "assignment11.html", pageName: "Assignment 11"}, category: "navigation"};
+  }
+  if (/\b(assignment 11|research paper|cross-dataset|phishing research|cbse|stacking ensemble)\b/i.test(query) && !/assignment 9/i.test(query)) {
+    return {answer: "Assignment 11 evaluates CBSE and ten baselines using domain-grouped PhiUSIIL URLs and an independent external cohort. CBSE reaches 81.55% internal balanced accuracy, comparable to LightGBM, but only 40.46% external balanced accuracy with 98.95% FPR under the inferred label mapping. No meaningful stacking advantage is established. The six-page paper and measured results are on Assignment 11.", category: "assignment11"};
+  }
+
+  if (/\b(go to|take me to|navigate to|open|show me|visit|switch to)\b.*(assignment 9|phishing research|model comparison|cbse|stacking ensemble)/i.test(query) || query === "assignment 9") {
+    return {
+      answer: "Opening Jovens' **Assignment 9: Phishing Research & Model Comparison** page.",
+      action: "navigate",
+      actionData: { url: "assignment9.html", pageName: "Assignment 9" },
+      category: "navigation"
+    };
+  }
+
+  if (/\b(assignment 9|cbse|class-balanced stacking|10 models|model comparison|phishing research|robustness test)\b/i.test(query)) {
+    return {
+      answer: "Jovens' **Assignment 9** expands the phishing project into a real research experiment. Ten traditional classifiers were compared on the same stratified split, and a proposed **Class-Balanced Stacking Ensemble (CBSE)** combined Logistic Regression, Random Forest, and LightGBM. Eight baselines and CBSE scored perfectly on the full-feature test split, but the research found that the dataset is unusually separable. In a harder five-feature robustness test, CBSE achieved about **99.62% accuracy, 99.81% F1, and 0% false-positive rate**. The page explains why those results still require cross-dataset validation.",
+      category: "assignment9"
+    };
+  }
+
+  if (/\b(go to|take me to|navigate to|open|show me|visit|switch to)\b.*(lab 5|password cracking)/i.test(query) || query === "lab 5") {
+    return { answer: "Opening Lab 5: Password Cracking.", action: "navigate", actionData: { url: "lab5-password-cracking.html", pageName: "Lab 5: Password Cracking" }, category: "navigation" };
+  }
+  if (/\b(lab 5|password cracking lab)\b/i.test(query)) {
+    return { answer: "Lab 5 reports three controlled experiments on four synthetic accounts. All four test passwords were recovered in each experiment in under one second. These results apply only to the small synthetic dataset, not real-world password recovery.", category: "lab5" };
+  }
+  if (/\b(go to|take me to|navigate to|open|show me|visit|switch to)\b.*(lab 4|port scanning|vulnerability lab)/i.test(query) || query === "lab 4") {
+    return { answer: "Opening Lab 4: Port Scanning & System Vulnerability.", action: "navigate", actionData: { url: "lab4-port-scanning-vulnerabilities.html", pageName: "Lab 4: Port Scanning & System Vulnerability" }, category: "navigation" };
+  }
+  if (/\b(lab 4|port scanning|nessus|tcp connect scan|syn scan|vulnerability lab)\b/i.test(query)) {
+    return { answer: "Lab 4 documents six active hosts, seven open TCP ports, four filtered and 989 closed ports in both scans. The TCP Connect scan took 3.58 seconds and the SYN scan took 3.10 seconds. The Nessus report recorded 69 findings: one medium and 68 informational. Lab 4 also covers CVE research and Windows audit policy comparisons.", category: "lab4" };
+  }
+  if (/\b(go to|take me to|navigate to|open|show me|visit|switch to)\b.*(lab 1|identity and security|identity security|ipconfig|traceroute|arp lab)/i.test(query) || query === "lab 1" || query === "identity and security") {
+    return {
+      answer: "Opening Jovens' **Lab 1: Identity & Security** page.",
+      action: "navigate",
+      actionData: { url: "lab1-identity-security.html", pageName: "Lab 1: Identity & Security" },
+      category: "navigation"
+    };
+  }
+
+  if (/\b(lab 1|identity and security|ipconfig|tracert|traceroute|arp cache|subnet mask|default gateway|dhcp)\b/i.test(query)) {
+    return {
+      answer: "Jovens' **Lab 1: Identity & Security** is a hands-on Windows networking lab using **ipconfig, ping, tracert, and ARP**. The page documents his IP configuration, DHCP settings, ping timing and TTL, Kean and Google traceroute observations, and ARP-cache results, then explains how these tools support troubleshooting and network security.",
+      category: "lab1"
+    };
+  }
+
+  if (/\b(go to|take me to|navigate to|open|show me|visit|switch to)\b.*(lab 3|network transport|network applications|wireshark lab|transport lab)/i.test(query) || query === "lab 3") {
+    return {
+      answer: "Opening Jovens' **Lab 3: Network Transport & Applications** page.",
+      action: "navigate",
+      actionData: { url: "lab3-network-transport-applications.html", pageName: "Lab 3: Network Transport & Applications" },
+      category: "navigation"
+    };
+  }
+
+  if (/\b(lab 3|network transport|network applications|arp request|icmp echo|dns udp|telnet port|sftp timeout|tcp retransmission|tlsv1\.2)\b/i.test(query)) {
+    return {
+      answer: "Jovens' **Lab 3: Network Transport & Applications** uses Wireshark to analyze ARP and ICMP during a gateway ping, DNS over UDP, TCP and UDP header differences, Telnet and SSH/SFTP connection attempts, HTTPS/TLS traffic, and email-security risks. The lab also documents that the Kean obi2 Telnet/SSH/SFTP connections timed out, while Wireshark still captured useful TCP connection-attempt evidence.",
+      category: "lab3"
     };
   }
 
@@ -417,6 +575,31 @@ function findPortfolioAnswer(rawQuery) {
       answer: `**${PORTFOLIO_KNOWLEDGE.cyberConcepts.zeroTrust.title}:**\n${PORTFOLIO_KNOWLEDGE.cyberConcepts.zeroTrust.explanation}\n\nPaired with **${PORTFOLIO_KNOWLEDGE.cyberConcepts.defenseInDepth.title}**:\n${PORTFOLIO_KNOWLEDGE.cyberConcepts.defenseInDepth.explanation}`,
       category: "concepts"
     };
+  }
+
+  // DoS / DDoS
+  if (/\b(difference between dos and ddos|dos vs ddos|what is ddos|what is dos|denial[- ]of[- ]service|distributed denial[- ]of[- ]service)\b/i.test(query)) {
+    return { answer: `**${PORTFOLIO_KNOWLEDGE.cyberConcepts.dosDdos.title}:**\n${PORTFOLIO_KNOWLEDGE.cyberConcepts.dosDdos.explanation}`, category: "concepts" };
+  }
+
+  // SQL injection
+  if (/\b(what is sql injection|sql injection|prepared statements?|parameterized quer(y|ies))\b/i.test(query)) {
+    return { answer: `**${PORTFOLIO_KNOWLEDGE.cyberConcepts.sqlInjection.title}:**\n${PORTFOLIO_KNOWLEDGE.cyberConcepts.sqlInjection.explanation}`, category: "concepts" };
+  }
+
+  // XSS
+  if (/\b(what is xss|cross[- ]site scripting|xss attack|output encoding)\b/i.test(query)) {
+    return { answer: `**${PORTFOLIO_KNOWLEDGE.cyberConcepts.xss.title}:**\n${PORTFOLIO_KNOWLEDGE.cyberConcepts.xss.explanation}`, category: "concepts" };
+  }
+
+  // Incident response
+  if (/\b(suspect.*(hacked|compromised)|computer.*hacked|account.*hacked|what should i do.*hacked|incident response)\b/i.test(query)) {
+    return { answer: `**${PORTFOLIO_KNOWLEDGE.cyberConcepts.incidentResponse.title}:**\n${PORTFOLIO_KNOWLEDGE.cyberConcepts.incidentResponse.explanation}`, category: "concepts" };
+  }
+
+  // Suspicious sites / personal information
+  if (/\b(suspicious website|fake website|identify.*website|is a website safe|protect personal information|personal information online)\b/i.test(query)) {
+    return { answer: `**${PORTFOLIO_KNOWLEDGE.cyberConcepts.suspiciousWebsite.title}:**\n${PORTFOLIO_KNOWLEDGE.cyberConcepts.suspiciousWebsite.explanation}\n\nAlso minimize the personal information you share publicly, use unique passwords and MFA, review privacy settings, and avoid sending sensitive information through unexpected links or messages.`, category: "concepts" };
   }
 
   // Contact Info

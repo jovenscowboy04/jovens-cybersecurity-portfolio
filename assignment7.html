@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Assignment 7: DoS/DDoS attacks, website availability, public dataset analysis, and safe detection methods.">
+  <title>Assignment 7 | Jovens Vilbrun</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="site-logo"><span class="shield-icon">🛡️</span><span>Jovens<span class="tag">SEC-IT</span></span></a>
+      <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">☰</button>
+      <nav><ul class="nav-links">
+        <li><a href="login.html" class="nav-login-link">Account</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Me</a></li>
+        <li><a href="technology.html">Technology</a></li>
+        <li><a href="cybersecurity.html">Cybersecurity</a></li>
+        <li><a href="digital-person.html">AI Digital Person</a></li>
+        <li><a href="threat-model.html">Threat Model</a></li>
+        <li><a href="secure-architecture.html">Secure Architecture</a></li>
+        <li><a href="phishing-ml-project.html">Phishing ML</a></li>
+        <li><a href="assignment6.html">Cross-Site Scripting (XSS) Security</a></li>
+        <li><a href="assignment7.html" class="active">DoS/DDoS &amp; Availability</a></li>
+        <li><a href="assignment8.html">Intrusion Detection &amp; AI Control</a></li>
+<li><a href="assignment9.html">Assignment 9 Research</a></li><li><a href="assignment10.html">Assignment 10 Evaluation</a></li><li><a href="assignment11.html">Assignment 11 Research Paper</a></li>
+        <li><a href="lab1-identity-security.html">Lab 1: Identity &amp; Security</a></li>
+        <li><a href="lab2-network-configuration.html">Lab 2: Network Configuration</a></li><li><a href="lab3-network-transport-applications.html">Lab 3: Network Transport &amp; Apps</a></li><li><a href="lab4-port-scanning-vulnerabilities.html">Lab 4: Port Scanning</a></li><li><a href="lab5-password-cracking.html">Lab 5: Password Cracking</a></li>
+        <li><a href="sql-injection-lab.html">SQL Injection Lab</a></li>
+      </ul></nav>
+    </div>
+  </header>
+
+  <div class="gotham-fullpage-backdrop" aria-hidden="true">
+    <canvas id="gotham-ambient-canvas"></canvas><div class="gotham-moon"></div><div class="gotham-batsignal"><div class="batsignal-cone"></div><div class="batsignal-target"><svg class="batsignal-bat-svg" viewBox="0 0 100 50"><path d="M50,16 C53,10 56,8 58,14 C63,12 72,14 80,22 C78,25 72,26 68,26 C75,32 72,42 63,40 C58,34 54,34 50,38 C46,34 42,34 37,40 C28,42 25,32 32,26 C28,26 22,25 20,22 C28,14 37,12 42,14 C44,8 47,10 50,16 Z"/></svg></div></div><div class="gotham-fog-fixed"></div>
+  </div>
+
+  <main class="a7-shell">
+    <div class="container">
+      <section class="page-hero-banner">
+        <div class="hero-glass-card threat-hero">
+          <span class="badge badge-red" style="margin-bottom:.6rem;">ASSIGNMENT 7 • PART 1</span>
+          <h1 style="font-size:2.7rem;margin-bottom:.75rem;">DoS/DDoS Attacks &amp; <span class="gotham-glow-text">Website Availability</span></h1>
+          <p class="lead" style="color:#cbd5e1;line-height:1.75;">A safe, dataset-based investigation of how excessive malicious traffic can threaten website availability and how data-driven detection can identify abnormal network behavior.</p>
+          <div class="ml-hero-meta"><span>Public dataset only</span><span>Traffic analysis</span><span>Anomaly detection</span><span>No live attack traffic</span></div>
+        </div>
+      </section>
+
+      <section class="card a7-section reveal-on-scroll">
+        <div class="section-headline"><span class="badge badge-cyan">Overview</span><h2>DoS vs. DDoS</h2></div>
+        <div class="a7-two-col">
+          <article><h3>DoS Attack</h3><p>A Denial-of-Service attack attempts to make a service unavailable by overwhelming or exhausting resources from a single source or attack process.</p></article>
+          <article><h3>DDoS Attack</h3><p>A Distributed Denial-of-Service attack uses many systems or traffic sources at the same time, making the malicious traffic harder to absorb or block with a single rule.</p></article>
+        </div>
+        <div class="a7-callout"><strong>Availability impact:</strong> when malicious traffic consumes bandwidth, connection capacity, CPU, memory, or application resources, legitimate users may experience slow responses, failed requests, or complete loss of access.</div>
+      </section>
+
+      <section class="card a7-section reveal-on-scroll">
+        <div class="section-headline"><span class="badge badge-purple">Research</span><h2>Problem, Objectives &amp; Research Question</h2></div>
+        <div class="a7-grid">
+          <article><strong>Research Problem</strong><p>DoS and DDoS attacks can create traffic patterns that overwhelm a website or network service. The challenge is separating malicious high-volume behavior from legitimate network activity quickly enough to protect availability.</p></article>
+          <article><strong>Research Question</strong><p><em>Can data-driven methods help detect abnormal network traffic associated with DoS/DDoS attacks?</em></p></article>
+          <article><strong>Objective 1</strong><p>Compare normal and DDoS network-flow characteristics.</p></article>
+          <article><strong>Objective 2</strong><p>Identify traffic-volume and timing patterns that may indicate an attack.</p></article>
+          <article><strong>Objective 3</strong><p>Explain how statistical analysis, anomaly detection, and machine learning can support attack detection.</p></article>
+          <article><strong>Objective 4</strong><p>Connect detection to website-availability controls such as rate limiting, filtering, traffic scrubbing, caching, and scaling.</p></article>
+        </div>
+      </section>
+
+      <section class="card a7-section reveal-on-scroll">
+        <div class="section-headline"><span class="badge badge-emerald">Dataset</span><h2>CIC-DDoS2019-15C</h2></div>
+        <p class="card-text">This project uses <strong>CIC-DDoS2019-15C</strong>, a public Hugging Face dataset derived from the Canadian Institute for Cybersecurity's CIC-DDoS2019 collection. The preprocessed version contains <strong>600,000 records</strong>, with <strong>50,000 samples per class</strong> across benign traffic and 11 DDoS attack classes.</p>
+        <div class="a7-dataset-facts">
+          <article><span>600,000</span><small>Total records</small></article>
+          <article><span>12</span><small>Traffic classes</small></article>
+          <article><span>15</span><small>Columns</small></article>
+          <article><span>50,000</span><small>Records per class</small></article>
+        </div>
+        <div class="a7-source-links">
+          <a href="https://huggingface.co/datasets/RonaldoMPF/CIC-DDoS2019-15C" target="_blank" rel="noopener noreferrer">Hugging Face Dataset ↗</a>
+          <a href="https://www.unb.ca/cic/datasets/ddos-2019.html" target="_blank" rel="noopener noreferrer">Official CIC-DDoS2019 Page ↗</a>
+        </div>
+        <div class="a7-two-col" style="margin-top:1rem;">
+          <article><h3>Labels</h3><p>BENIGN, DrDoS_DNS, DrDoS_LDAP, DrDoS_MSSQL, DrDoS_NetBIOS, DrDoS_NTP, DrDoS_SNMP, DrDoS_SSDP, DrDoS_UDP, Syn, TFTP, and UDP-lag.</p></article>
+          <article><h3>Relevant Features</h3><p>Flow duration, flow packets per second, flow inter-arrival time, packet-length statistics, ACK flags, subflow packet/byte counts, forward-window size, active-data packets, and related flow measurements.</p></article>
+        </div>
+      </section>
+
+      <section class="card a7-section reveal-on-scroll">
+        <div class="section-headline"><span class="badge badge-cyan">Preprocessing</span><h2>Data Preparation &amp; Analysis Method</h2></div>
+        <div class="a7-process">
+          <div><strong>1. Load</strong><span>Use the public train/test CSV files.</span></div><b>→</b>
+          <div><strong>2. Clean</strong><span>Check numeric types, missing values, NaN, and infinite values.</span></div><b>→</b>
+          <div><strong>3. Label</strong><span>Keep attack classes for multiclass analysis or collapse to Benign vs. DDoS for binary detection.</span></div><b>→</b>
+          <div><strong>4. Compare</strong><span>Analyze duration, packet/byte rates, packet sizes, timing, and flags.</span></div><b>→</b>
+          <div><strong>5. Detect</strong><span>Evaluate thresholds, anomaly detection, or supervised classifiers.</span></div>
+        </div>
+        <div class="a7-callout"><strong>Fair evaluation:</strong> training and testing data should remain separate, and model parameters should not be tuned using the final test set.</div>
+      </section>
+
+      <section class="card a7-section reveal-on-scroll">
+        <div class="section-headline"><span class="badge badge-purple">Visual Analysis</span><h2>Normal vs. Attack Traffic</h2></div>
+        <div class="a7-chart-grid">
+          <figure><img src="images/assignment7/binary_traffic_composition.png" alt="Bar chart showing 50,000 benign records and 550,000 DDoS records after binary grouping"><figcaption>The balanced 12-class dataset becomes 50,000 benign vs. 550,000 attack records when the 11 attack labels are grouped together.</figcaption></figure>
+          <figure><img src="images/assignment7/flow_byte_rate_sample.png" alt="Representative sample comparing flow byte rates for benign and DrDoS DNS traffic"><figcaption>Representative public sample rows show substantially higher byte rates for several DrDoS_DNS flows. The log scale keeps both groups visible.</figcaption></figure>
+          <figure><img src="images/assignment7/normal_vs_attack_pattern.png" alt="Normalized median comparison of flow byte rate and duration in a small public sample"><figcaption>In the small verified sample, attack flows had a much higher median byte rate while benign flows had a much longer median duration.</figcaption></figure>
+        </div>
+        <div class="a7-sample-note"><strong>Sample-note:</strong> the last two charts use a small illustrative set of verified public CIC-DDoS2019 rows (6 benign and 6 DrDoS_DNS flows) to show how traffic features can differ. They are not presented as full-dataset statistics.</div>
+      </section>
+
+      <section class="card a7-section reveal-on-scroll">
+        <div class="section-headline"><span class="badge badge-red">Required Analysis</span><h2>Answers to the Six Research Questions</h2></div>
+        <div class="a7-analysis-list">
+          <article><span>01</span><div><h3>Normal Traffic</h3><p>Normal traffic tends to show more varied flow durations, packet sizes, protocols, and request rates because it represents ordinary user activity rather than repeated flooding behavior. In the representative benign sample used on this page, the median flow duration was about <strong>20,840 µs</strong>.</p></div></article>
+          <article><span>02</span><div><h3>Attack Traffic</h3><p>DDoS traffic can show repeated high-rate flows, unusually short inter-arrival times, repeated packet sizes, concentration on particular protocols or services, and sustained inbound traffic. The representative DrDoS_DNS sample had a median flow duration of only <strong>1 µs</strong>.</p></div></article>
+          <article><span>03</span><div><h3>Traffic Volume</h3><p>Attack traffic is designed to consume resources through volume or request intensity. In the small verified sample, median <code>Flow Bytes/s</code> was about <strong>2.896 billion</strong> for DrDoS_DNS versus about <strong>15,064</strong> for the selected benign rows. This is an example of why rate-based features can be useful.</p></div></article>
+          <article><span>04</span><div><h3>Attack Patterns</h3><p>Useful indicators can include flow packet rate, byte rate, flow duration, inter-arrival time, repeated packet-length patterns, inbound direction, TCP flag behavior, and unusually concentrated destination services.</p></div></article>
+          <article><span>05</span><div><h3>Abnormal Behavior</h3><p>Abnormal behavior can be identified by learning a normal baseline and flagging large deviations. Statistical thresholds, rolling averages, z-scores, percentile rules, and anomaly-detection models can all identify flows that differ sharply from normal behavior.</p></div></article>
+          <article><span>06</span><div><h3>Detection Methods</h3><p>Yes. Statistical analysis can detect unusual traffic spikes, anomaly detection can flag previously unseen patterns, and supervised machine-learning models can learn labeled differences between benign and DDoS traffic. Precision, recall, F1-score, false-positive rate, and confusion matrices are useful evaluation measures.</p></div></article>
+        </div>
+      </section>
+
+      <section class="card a7-section reveal-on-scroll">
+        <div class="section-headline"><span class="badge badge-emerald">Availability</span><h2>How Detection Helps Keep a Website Online</h2></div>
+        <div class="a7-grid">
+          <article><strong>Rate Limiting</strong><p>Reduce the number of requests a client or traffic source can make within a time window.</p></article>
+          <article><strong>Traffic Filtering</strong><p>Block or challenge traffic that matches known malicious patterns while allowing legitimate requests.</p></article>
+          <article><strong>CDN / DDoS Protection</strong><p>Distribute traffic and absorb or scrub large attack volumes before they reach the origin server.</p></article>
+          <article><strong>Autoscaling &amp; Caching</strong><p>Increase resilience by reducing origin work and adding capacity when legitimate demand rises.</p></article>
+          <article><strong>Monitoring &amp; Alerting</strong><p>Detect sudden changes in packet rate, request rate, errors, latency, or bandwidth and notify defenders.</p></article>
+          <article><strong>Incident Response</strong><p>Use detection results to trigger protective controls, preserve logs, and maintain service for legitimate users.</p></article>
+        </div>
+      </section>
+
+      <section class="card a7-section reveal-on-scroll">
+        <div class="section-headline"><span class="badge badge-purple">Limitations</span><h2>Limitations &amp; Future Improvements</h2></div>
+        <div class="a7-two-col">
+          <article><h3>Limitations</h3><p>The CIC-DDoS2019 traffic was generated in a controlled testbed, so real production networks may contain more noise and different user behavior. The Hugging Face derivative is deliberately balanced by class, which is useful for experiments but does not reflect normal internet class frequencies. The visual sample on this page is intentionally small and is used only to illustrate feature differences.</p></article>
+          <article><h3>Future Improvements</h3><p>Future work could evaluate a full binary classifier on the 480k/120k train/test split, compare Logistic Regression, Random Forest, and anomaly detection, test on a second independent dataset, analyze feature importance, and measure detection latency and false-positive cost.</p></article>
+        </div>
+      </section>
+
+      <section class="card a7-section reveal-on-scroll">
+        <div class="section-headline"><span class="badge badge-cyan">Deliverables</span><h2>Code &amp; Reproducibility</h2></div>
+        <p class="card-text">The downloadable script below is designed to run locally after the public train/test CSV files are downloaded from Hugging Face. It performs safe dataset-only binary classification with Logistic Regression and Random Forest.</p>
+        <div class="ml-download-grid">
+          <a class="ml-download-card" href="downloads/assignment7_ddos_analysis.ipynb" download><strong>Jupyter Notebook</strong><span>Notebook version of the safe dataset analysis and model workflow.</span></a>
+          <a class="ml-download-card" href="downloads/assignment7_ddos_analysis.py" download><strong>Python Analysis Script</strong><span>EDA, binary labeling, Logistic Regression, Random Forest, and evaluation.</span></a>
+          <a class="ml-download-card" href="downloads/assignment7_README.md" download><strong>README</strong><span>Dataset links, dependencies, and run instructions.</span></a>
+        </div>
+      </section>
+
+      <section class="card a7-section reveal-on-scroll">
+        <div class="section-headline"><span class="badge badge-red">Security Requirement</span><h2>Authorized, Dataset-Only Analysis</h2></div>
+        <p class="card-text">This project does <strong>not</strong> launch, simulate, or direct DoS/DDoS traffic at any real website or network. The analysis is limited to public labeled cybersecurity datasets and defensive detection methods.</p>
+      </section>
+
+      <section class="card a7-section reveal-on-scroll">
+        <div class="section-headline"><span class="badge badge-emerald">Conclusion</span><h2>Conclusion</h2></div>
+        <p class="card-text">Data-driven analysis can help identify abnormal traffic associated with DoS and DDoS attacks by examining traffic rate, flow duration, packet behavior, timing, and other network-flow features. Detection is valuable because it can trigger defensive controls before malicious traffic causes a major availability outage. However, a detector must be tested against realistic traffic and monitored for false positives so legitimate users are not blocked unnecessarily.</p>
+      </section>
+
+      <section class="card a7-section a7-movie-section reveal-on-scroll" id="ai-movie">
+        <div class="section-headline"><span class="badge badge-purple">Assignment 7 • Part 2</span><h2>AI Movie: Cyber Siege — Battle for the Network</h2></div>
+        <p class="card-text">This short AI-generated movie turns the DoS/DDoS research into a visual cybersecurity story. The red robot army represents malicious botnet traffic attempting to overwhelm the network, while the blue defenders represent cybersecurity controls working to protect website availability.</p>
+        <div class="a7-movie-frame">
+          <video controls playsinline preload="metadata" aria-label="Cyber Siege AI movie about DDoS detection and website availability">
+            <source src="videos/assignment7-ddos-ai-movie.mp4" type="video/mp4">
+            Your browser does not support HTML5 video.
+          </video>
+        </div>
+        <div class="a7-movie-meta">
+          <span>🎬 AI-generated cybersecurity movie</span>
+          <span>🛡️ Topic: DDoS detection &amp; website availability</span>
+          <span>🤖 Created with Google Flow scenes</span>
+        </div>
+        <div class="a7-callout"><strong>Movie connection to the research:</strong> the film shows a normal network, abnormal traffic detection, a coordinated botnet attack, defensive response, and restoration of service availability. It is a creative visualization of the same concepts analyzed in Part 1.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container"><div class="footer-bottom"><p>&copy; <span id="current-year">2026</span> Jovens Vilbrun. All rights reserved.</p><p style="font-family:var(--font-mono);font-size:.8rem;color:var(--accent-cyan);">Assignment 7 • DoS/DDoS • Website Availability</p></div></div></footer>
+  <script src="js/main.js"></script>
+  <script src="js/themes.js"></script>
+  <script src="js/knowledge.js"></script>
+  <script src="js/music-center.js"></script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

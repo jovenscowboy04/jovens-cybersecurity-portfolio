@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Lab 1: Identity and Security - TCP/IP configuration, ping, traceroute, and ARP results from CPS 3498 / IT Computer Security." name="description"/>
+<title>Lab 1: Identity &amp; Security | Jovens Vilbrun</title>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="css/themes.css" rel="stylesheet"/>
+<link href="css/lab-experience.css" rel="stylesheet"/></head>
+<body>
+<header class="site-header">
+<div class="container nav-wrapper">
+<a class="site-logo" href="index.html"><span class="shield-icon">🛡️</span><span>Jovens<span class="tag">SEC-IT</span></span></a>
+<button aria-expanded="false" aria-label="Toggle navigation menu" class="nav-toggle">☰</button>
+<nav><ul class="nav-links">
+<li><a class="nav-login-link" href="login.html">Account</a></li>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About Me</a></li>
+<li><a href="technology.html">Technology</a></li>
+<li><a href="cybersecurity.html">Cybersecurity</a></li>
+<li><a href="digital-person.html">AI Digital Person</a></li>
+<li><a href="threat-model.html">Threat Model</a></li>
+<li><a href="secure-architecture.html">Secure Architecture</a></li>
+<li><a href="phishing-ml-project.html">Phishing ML</a></li>
+<li><a href="assignment6.html">Cross-Site Scripting (XSS) Security</a></li>
+<li><a href="assignment7.html">DoS/DDoS &amp; Availability</a></li>
+<li><a href="assignment8.html">Intrusion Detection &amp; AI Control</a></li>
+<li><a href="assignment9.html">Assignment 9 Research</a></li><li><a href="assignment10.html">Assignment 10 Evaluation</a></li><li><a href="assignment11.html">Assignment 11 Research Paper</a></li>
+<li><a class="active" href="lab1-identity-security.html">Lab 1: Identity &amp; Security</a></li>
+<li><a href="lab2-network-configuration.html">Lab 2: Network Configuration</a></li><li><a href="lab3-network-transport-applications.html">Lab 3: Network Transport &amp; Apps</a></li><li><a href="lab4-port-scanning-vulnerabilities.html">Lab 4: Port Scanning</a></li><li><a href="lab5-password-cracking.html">Lab 5: Password Cracking</a></li>
+<li><a href="sql-injection-lab.html">SQL Injection Lab</a></li>
+</ul></nav>
+</div>
+</header>
+<div aria-hidden="true" class="gotham-fullpage-backdrop">
+<canvas id="gotham-ambient-canvas"></canvas><div class="gotham-moon"></div><div class="gotham-batsignal"><div class="batsignal-cone"></div><div class="batsignal-target"><svg class="batsignal-bat-svg" viewbox="0 0 100 50"><path d="M50,16 C53,10 56,8 58,14 C63,12 72,14 80,22 C78,25 72,26 68,26 C75,32 72,42 63,40 C58,34 54,34 50,38 C46,34 42,34 37,40 C28,42 25,32 32,26 C28,26 22,25 20,22 C28,14 37,12 42,14 C44,8 47,10 50,16 Z"></path></svg></div></div><div class="gotham-fog-fixed"></div>
+</div>
+<main class="lab1-shell labx-premium" data-lab-number="1">
+<div class="container">
+<section class="page-hero-banner">
+<div class="hero-glass-card threat-hero"><div class="labx-hero-kicker"><span>NETWORK SECURITY LABORATORY</span><span>01 / 05</span></div>
+<span class="badge badge-cyan" style="margin-bottom:.6rem;">CPS 3498 • LAB 1</span>
+<h1 style="font-size:2.7rem;margin-bottom:.75rem;">Identity &amp; <span class="gotham-glow-text">Security</span></h1>
+<p class="lead" style="color:#cbd5e1;line-height:1.75;">A hands-on networking lab using Windows TCP/IP tools to examine computer identity, IP configuration, reachability, routing paths, and ARP address resolution.</p>
+<div class="ml-hero-meta"><span>Instructor: Dr. Bin Hu</span><span>Windows Networking</span><span>TCP/IP</span><span>Ping • Tracert • ARP</span></div>
+</div>
+</section><nav aria-label="Networking lab series" class="labx-series"><a aria-current="page" href="lab1-identity-security.html"><span>01</span><div><strong>Identity &amp; Security</strong><small>TCP/IP identity and routes</small></div></a><a href="lab2-network-configuration.html"><span>02</span><div><strong>Network Configuration</strong><small>DNS, IPv6 and connectivity</small></div></a><a href="lab3-network-transport-applications.html"><span>03</span><div><strong>Network Transport &amp; Apps</strong><small>Packet and application analysis</small></div></a><a href="lab4-port-scanning-vulnerabilities.html"><span>04</span><div><strong>Port Scanning &amp; Vulnerabilities</strong><small>Discovery and exposure assessment</small></div></a><a href="lab5-password-cracking.html"><span>05</span><div><strong>Password Cracking</strong><small>Password security &amp; hash evaluation</small></div></a></nav><nav aria-label="Lab sections" class="labx-sticky-nav"><span class="labx-nav-mark">Lab 1 / EXPLORE</span><div class="labx-nav-scroll"><a data-labx-nav="objective" href="#objective">Overview</a><a data-labx-nav="system" href="#system">System</a><a data-labx-nav="ipconfig" href="#ipconfig">IP Configuration</a><a data-labx-nav="traceroute" href="#traceroute">Ping &amp; Routes</a><a data-labx-nav="arp" href="#arp">ARP Cache</a><a data-labx-nav="conclusion" href="#conclusion">Conclusions</a><a data-labx-nav="references" href="#references">Materials</a></div><span aria-label="Scroll progress" class="labx-nav-progress"><span></span></span></nav><section aria-label="Lab results overview" class="labx-dashboard"><div class="labx-dash-heading"><div><span class="labx-eyebrow">FIELD NOTES // TCP/IP OPERATIONS</span><h2>Results at a glance</h2><p>Recorded findings from the lab exercises, not a live scan.</p></div><span class="labx-complete">● Practical work complete</span></div><div class="labx-stat-grid"><article class="labx-stat"><span class="labx-stat-index">01</span><strong>4 / 4</strong><span>Gateway ping replies</span></article><article class="labx-stat"><span class="labx-stat-index">02</span><strong>0%</strong><span>Gateway packet loss</span></article><article class="labx-stat"><span class="labx-stat-index">03</span><strong>5 × 2</strong><span>Kean + Google traces</span></article><article class="labx-stat"><span class="labx-stat-index">04</span><strong>8 → 3 → 6</strong><span>ARP entries through test</span></article></div></section>
+<section class="card lab1-section reveal-on-scroll" data-lab-section="01" id="objective">
+<div class="section-headline"><span class="labx-section-number">01</span><span class="badge badge-cyan">Description</span><h2>Lab Objective</h2></div>
+<p class="card-text">The goal of this lab was to understand how a Windows computer is identified and communicates on a TCP/IP network. I used <code>ipconfig</code> to examine IP settings, <code>ping</code> to test connectivity, <code>tracert</code> to observe the route packets take, and <code>arp</code> to view how local IP addresses are associated with MAC addresses. These tools are useful for troubleshooting network problems and for understanding the information a network administrator uses when monitoring and securing a system.</p>
+<div class="lab1-note"><strong>Public portfolio note:</strong> The page summarizes the results recorded in the lab answer file. The lab date and physical location were not included in the provided answers, so they are not invented here.</div>
+</section>
+<section class="card lab1-section reveal-on-scroll" data-lab-section="02" id="system">
+<div class="section-headline"><span class="labx-section-number">02</span><span class="badge badge-purple">System Configuration</span><h2>Computer &amp; Network Setup</h2></div>
+<div class="lab1-system-grid">
+<article><small>Device Name</small><strong>JovensV</strong></article>
+<article><small>Processor</small><strong>AMD Ryzen AI 7 445 w/ Radeon 840M</strong></article>
+<article><small>Memory</small><strong>16.0 GB RAM</strong></article>
+<article><small>System Type</small><strong>64-bit OS, x64-based processor</strong></article>
+<article><small>Network Adapter</small><strong>MediaTek Wi-Fi 7 MT7925 Wireless LAN Card</strong></article>
+<article><small>Connection</small><strong>Wi-Fi • DHCP enabled</strong></article>
+</div>
+</section>
+<section class="card lab1-section reveal-on-scroll" data-lab-section="03" id="ipconfig">
+<span class="labx-section-hint">REAL LAB DATA · TAP AN IMAGE TO ZOOM</span><div class="section-headline"><span class="labx-section-number">03</span><span class="badge badge-emerald">Procedure &amp; Notes</span><h2>Lab 1.1 — Windows Client IP Configuration</h2></div>
+<p class="card-text">The first part of the lab used <code>ipconfig</code> commands to identify the computer's network configuration and review useful administrator options.</p>
+<div class="lab1-command-grid">
+<article><code>ipconfig /all</code><span>Displays detailed network configuration.</span></article>
+<article><code>ipconfig /release</code><span>Releases the current IP address.</span></article>
+<article><code>ipconfig /renew</code><span>Renews the IP configuration from DHCP.</span></article>
+<article><code>ipconfig /flushdns</code><span>Clears the DNS resolver cache.</span></article>
+<article><code>ipconfig /displaydns</code><span>Displays the DNS resolver cache.</span></article>
+</div>
+<h3 class="lab1-subhead">Recorded IP Configuration</h3>
+<div class="lab1-table-wrap">
+<table class="lab1-table">
+<thead><tr><th>Network Information</th><th>Recorded Result</th></tr></thead>
+<tbody>
+<tr><td>Host Name</td><td>JovensV</td></tr>
+<tr><td>Network Adapter</td><td>MediaTek Wi-Fi 7 MT7925 Wireless LAN Card</td></tr>
+<tr><td>MAC Address</td><td><code>EC-3A-56-5C-57-56</code></td></tr>
+<tr><td>IPv4 Address</td><td><code>192.168.1.150</code></td></tr>
+<tr><td>Subnet Mask</td><td><code>255.255.255.0</code></td></tr>
+<tr><td>Default Gateway</td><td><code>192.168.1.1</code></td></tr>
+<tr><td>DHCP Enabled</td><td>Yes</td></tr>
+<tr><td>DHCP Server</td><td><code>192.168.1.1</code></td></tr>
+<tr><td>DNS Server</td><td><code>192.168.1.1</code></td></tr>
+</tbody>
+</table>
+</div>
+<div class="lab1-two-col">
+<article><h3>Subnet Mask Purpose</h3><p>The subnet mask identifies which part of an IP address represents the network and which part represents the host.</p></article>
+<article><h3>DHCP Observation</h3><p>The IP address text box was blank because the computer was configured to obtain its IP address automatically through DHCP.</p></article>
+</div>
+<div class="labx-divider-title"><span>01 / TERMINAL EVIDENCE</span></div><div class="labx-terminal"><div class="labx-terminal-bar"><span class="labx-dots"><i></i><i></i><i></i></span><span>IP configuration</span><button aria-label="Copy command" class="labx-copy" data-copy="ipconfig /all" type="button">Copy</button></div><div class="labx-terminal-body"><div><span class="labx-prompt">PS C:\&gt;</span> <code>ipconfig /all</code></div><div class="labx-line"><span class="labx-muted">Wireless LAN adapter Wi-Fi:</span></div><div class="labx-line">IPv4 Address  . . . . : <b>192.168.1.150</b></div><div class="labx-line">Subnet Mask . . . . . : 255.255.255.0</div><div class="labx-line">Default Gateway . . . : 192.168.1.1</div><div class="labx-line">DHCP Enabled  . . . . : Yes</div></div></div><div class="labx-gallery"><figure class="labx-shot"><button class="labx-image-open" data-labx-caption="Gateway ping: four successful replies, TTL 64." data-labx-image="images/lab-evidence/l1-ipconfig.png" type="button"><img alt="Gateway ping: four successful replies, TTL 64." loading="lazy" src="images/lab-evidence/l1-ipconfig.png"/><span>↗ Enlarge evidence</span></button><figcaption>Gateway ping: four successful replies, TTL 64.</figcaption></figure></div></section>
+<section class="card lab1-section reveal-on-scroll" data-lab-section="04" id="traceroute">
+<span class="labx-section-hint">REAL LAB DATA · TAP AN IMAGE TO ZOOM</span><div class="section-headline"><span class="labx-section-number">04</span><span class="badge badge-cyan">Procedure &amp; Notes</span><h2>Lab 1.2A — Ping &amp; Traceroute</h2></div>
+<h3 class="lab1-subhead">Ping to Default Gateway</h3>
+<div class="lab1-metric-grid">
+<article><strong>11 ms</strong><span>Reply 1</span></article>
+<article><strong>6 ms</strong><span>Reply 2</span></article>
+<article><strong>4 ms</strong><span>Reply 3</span></article>
+<article><strong>9 ms</strong><span>Reply 4</span></article>
+<article class="lab1-metric-wide"><strong>TTL 64</strong><span>Time To Live limits how many router hops a packet can travel before it is discarded.</span></article>
+</div>
+<div class="lab1-note"><strong>Response verification:</strong> The reply address matched the IP address entered in the ping command, confirming that the replies were coming from the intended default gateway.</div>
+<h3 class="lab1-subhead">Kean University Traceroute</h3>
+<div class="lab1-route-summary">
+<div><strong>8</strong><span>responding intermediate nodes in each trace</span></div>
+<div><strong>52 ms</strong><span>longest recorded individual response</span></div>
+<div><strong>Hop 5</strong><span><code>63.142.22.164</code></span></div>
+</div>
+<p class="card-text">Across five traces, the same responding intermediate nodes appeared, but response times varied. Some requests timed out, so the exact total number of intermediate devices could not be confirmed.</p>
+<div aria-label="Kean University traceroute path" class="lab1-path">
+<span>My Computer<br/><code>192.168.1.150</code></span><b>→</b>
+<span>Gateway<br/><code>192.168.1.1</code></span><b>→</b>
+<span>Hop 2<br/><code>14.168.80.3</code></span><b>→</b>
+<span>Hop 3<br/><code>67.83.249.68</code></span><b>→</b>
+<span>Hop 4<br/><code>67.83.249.24</code></span><b>→</b>
+<span>Hop 5<br/><code>63.142.22.164</code></span><b>→</b>
+<span>Hop 6<br/><code>64.15.6.6</code></span><b>→</b>
+<span class="timeout">Timeout / later hops</span>
+</div>
+<h3 class="lab1-subhead">Google Traceroute</h3>
+<div class="lab1-route-summary">
+<div><strong>6</strong><span>intermediate hops before Google server at hop 7</span></div>
+<div><strong>43 ms</strong><span>longest recorded individual response</span></div>
+<div><strong>Hop 4</strong><span><code>67.83.249.24</code></span></div>
+</div>
+<p class="card-text">The first Google trace followed a different path than traces 2 through 5. Routes 2 through 5 used the same path, while the response times still varied.</p>
+<div class="lab1-route-branches">
+<article><h4>Route 1</h4><p><code>192.168.1.1</code> → <code>14.168.80.3</code> → <code>67.83.249.68</code> → <code>67.83.249.24</code> → <code>64.15.7.188</code> → <code>65.19.120.210</code> → Google</p></article>
+<article><h4>Routes 2–5</h4><p><code>192.168.1.1</code> → <code>14.168.80.3</code> → <code>67.83.249.70</code> → <code>67.83.249.30</code> → <code>63.142.23.54</code> → <code>64.15.1.90</code> → Google</p></article>
+</div>
+<div class="labx-divider-title"><span>02 / COMMAND OUTPUT</span></div><div class="labx-terminal"><div class="labx-terminal-bar"><span class="labx-dots"><i></i><i></i><i></i></span><span>Gateway reachability</span><button aria-label="Copy command" class="labx-copy" data-copy="ping 192.168.1.1" type="button">Copy</button></div><div class="labx-terminal-body"><div><span class="labx-prompt">PS C:\&gt;</span> <code>ping 192.168.1.1</code></div><div class="labx-line">Reply from 192.168.1.1: time=11ms TTL=64</div><div class="labx-line">Reply from 192.168.1.1: time=6ms TTL=64</div><div class="labx-line">Reply from 192.168.1.1: time=4ms TTL=64</div><div class="labx-line">Reply from 192.168.1.1: time=9ms TTL=64</div><div class="labx-line"><span class="labx-good">Sent = 4, Received = 4, Lost = 0 (0% loss)</span></div></div></div><div class="labx-divider-title"><span>ROUTE EXPLORER · SELECT A DESTINATION</span></div><div class="labx-route-explorer"><div aria-label="Choose traceroute" class="labx-route-controls" role="tablist"><button aria-selected="true" data-labx-route="kean" role="tab" type="button">Kean University</button><button aria-selected="false" data-labx-route="google1" role="tab" type="button">Google · Route 1</button><button aria-selected="false" data-labx-route="google2" role="tab" type="button">Google · Routes 2–5</button></div><div class="labx-route-panel" data-labx-panel="kean"><p><strong>8 responding nodes</strong> · Destination 131.125.16.38 did not respond within 30 hops.</p><div class="labx-nodeflow"><button class="labx-node" data-node-note="Hop 1 • 192.168.1.1" type="button"><span>◆</span><strong>192.168.1.1</strong></button><button class="labx-node" data-node-note="Hop 2 • 14.168.80.3" type="button"><span>●</span><strong>14.168.80.3</strong></button><button class="labx-node" data-node-note="Hop 3 • 67.83.249.68" type="button"><span>●</span><strong>67.83.249.68</strong></button><button class="labx-node" data-node-note="Hop 4 • 67.83.249.24" type="button"><span>●</span><strong>67.83.249.24</strong></button><button class="labx-node" data-node-note="Hop 5 • 63.142.22.164" type="button"><span>●</span><strong>63.142.22.164</strong></button><button class="labx-node" data-node-note="Hop 6 • 64.15.6.6" type="button"><span>●</span><strong>64.15.6.6</strong></button><button class="labx-node" data-node-note="Unknown response / probe timed out" type="button"><span>⋯</span><strong>Hop 7: timeout</strong></button><button class="labx-node" data-node-note="Hop 8 • 208.116.158.29" type="button"><span>●</span><strong>208.116.158.29</strong></button><button class="labx-node" data-node-note="Hop 9 • 89.149.142.246" type="button"><span>●</span><strong>89.149.142.246</strong></button><button class="labx-node" data-node-note="Unknown response / probe timed out" type="button"><span>⋯</span><strong>Later hops: timeouts</strong></button></div><p aria-live="polite" class="labx-node-detail">Select any router to inspect its recorded address.</p></div><div class="labx-route-panel" data-labx-panel="google1" hidden=""><p><strong>6 intermediate hops</strong> · Destination reached at hop 7.</p><div class="labx-nodeflow"><button class="labx-node" data-node-note="Hop 1 • 192.168.1.1" type="button"><span>◆</span><strong>192.168.1.1</strong></button><button class="labx-node" data-node-note="Hop 2 • 14.168.80.3" type="button"><span>●</span><strong>14.168.80.3</strong></button><button class="labx-node" data-node-note="Hop 3 • 67.83.249.68" type="button"><span>●</span><strong>67.83.249.68</strong></button><button class="labx-node" data-node-note="Hop 4 • 67.83.249.24" type="button"><span>●</span><strong>67.83.249.24</strong></button><button class="labx-node" data-node-note="Hop 5 • 64.15.7.188" type="button"><span>●</span><strong>64.15.7.188</strong></button><button class="labx-node" data-node-note="Hop 6 • 65.19.120.210" type="button"><span>●</span><strong>65.19.120.210</strong></button><button class="labx-node" data-node-note="Hop 7 • 142.251.151.119" type="button"><span>●</span><strong>142.251.151.119</strong></button></div><p aria-live="polite" class="labx-node-detail">Select any router to inspect its recorded address.</p></div><div class="labx-route-panel" data-labx-panel="google2" hidden=""><p><strong>6 intermediate hops</strong> · Destination reached at hop 7; different Google IP than Route 1.</p><div class="labx-nodeflow"><button class="labx-node" data-node-note="Hop 1 • 192.168.1.1" type="button"><span>◆</span><strong>192.168.1.1</strong></button><button class="labx-node" data-node-note="Hop 2 • 14.168.80.3" type="button"><span>●</span><strong>14.168.80.3</strong></button><button class="labx-node" data-node-note="Hop 3 • 67.83.249.70" type="button"><span>●</span><strong>67.83.249.70</strong></button><button class="labx-node" data-node-note="Hop 4 • 67.83.249.30" type="button"><span>●</span><strong>67.83.249.30</strong></button><button class="labx-node" data-node-note="Hop 5 • 63.142.23.54" type="button"><span>●</span><strong>63.142.23.54</strong></button><button class="labx-node" data-node-note="Hop 6 • 64.15.1.90" type="button"><span>●</span><strong>64.15.1.90</strong></button><button class="labx-node" data-node-note="Hop 7 • 142.251.154.119" type="button"><span>●</span><strong>142.251.154.119</strong></button></div><p aria-live="polite" class="labx-node-detail">Select any router to inspect its recorded address.</p></div></div><div class="labx-gallery"><figure class="labx-shot"><button class="labx-image-open" data-labx-caption="Kean University: responding routers and later ICMP timeouts." data-labx-image="images/lab-evidence/l1-kean.png" type="button"><img alt="Kean University: responding routers and later ICMP timeouts." loading="lazy" src="images/lab-evidence/l1-kean.png"/><span>↗ Enlarge evidence</span></button><figcaption>Kean University: responding routers and later ICMP timeouts.</figcaption></figure><figure class="labx-shot"><button class="labx-image-open" data-labx-caption="Google: first trace with seven hops including destination." data-labx-image="images/lab-evidence/l1-google.png" type="button"><img alt="Google: first trace with seven hops including destination." loading="lazy" src="images/lab-evidence/l1-google.png"/><span>↗ Enlarge evidence</span></button><figcaption>Google: first trace with seven hops including destination.</figcaption></figure></div></section>
+<section class="card lab1-section reveal-on-scroll" data-lab-section="05" id="arp">
+<span class="labx-section-hint">REAL LAB DATA · TAP AN IMAGE TO ZOOM</span><div class="section-headline"><span class="labx-section-number">05</span><span class="badge badge-red">Procedure &amp; Notes</span><h2>Lab 1.2B — ARP</h2></div>
+<p class="card-text">The ARP portion of the lab examined the local ARP cache and how the computer stores mappings between IP addresses and physical MAC addresses.</p>
+<div class="lab1-two-col">
+<article><h3>Display ARP Entries</h3><p><code>arp -a</code> displays the current ARP entries.</p></article>
+<article><h3>Delete ARP Cache</h3><p>After running <code>arp -d *</code> and checking again with <code>arp -a</code>, the recorded number of entries dropped from <strong>8 to 3</strong>.</p></article>
+</div>
+<div class="lab1-table-wrap" style="margin-top:1rem;">
+<table class="lab1-table">
+<thead><tr><th>ARP Observation</th><th>Recorded Result</th></tr></thead>
+<tbody>
+<tr><td>Default Gateway</td><td><code>192.168.1.1</code></td></tr>
+<tr><td>Gateway MAC Address</td><td><code>50-67-e0-0f-1a-9f</code></td></tr>
+<tr><td>Entry Type</td><td>Dynamic</td></tr>
+<tr><td>Initial ARP Entries</td><td>8</td></tr>
+<tr><td>Entries After Cache Deletion</td><td>3</td></tr>
+</tbody>
+</table>
+</div>
+<div class="labx-divider-title"><span>03 / ARP CACHE LIFE CYCLE</span></div><div class="labx-arp-stages"><article><span>BEFORE</span><strong>8</strong><small>ARP entries</small></article><span class="labx-stage-arrow">→</span><article><span>AFTER DELETION</span><strong>3</strong><small>Entries remained/reappeared</small></article><span class="labx-stage-arrow">→</span><article><span>AFTER PING</span><strong>6</strong><small>Entries observed</small></article></div><div class="labx-terminal"><div class="labx-terminal-bar"><span class="labx-dots"><i></i><i></i><i></i></span><span>Verify local gateway mapping</span><button aria-label="Copy command" class="labx-copy" data-copy="arp -a" type="button">Copy</button></div><div class="labx-terminal-body"><div><span class="labx-prompt">PS C:\&gt;</span> <code>arp -a</code></div><div class="labx-line">Interface: 192.168.1.150</div><div class="labx-line">Internet Address    Physical Address      Type</div><div class="labx-line">192.168.1.1         <b>50-67-e0-0f-1a-9f</b>   dynamic</div></div></div><div class="labx-gallery"><figure class="labx-shot"><button class="labx-image-open" data-labx-caption="ARP cache before deletion: gateway mapped to a MAC address." data-labx-image="images/lab-evidence/l1-arp.png" type="button"><img alt="ARP cache before deletion: gateway mapped to a MAC address." loading="lazy" src="images/lab-evidence/l1-arp.png"/><span>↗ Enlarge evidence</span></button><figcaption>ARP cache before deletion: gateway mapped to a MAC address.</figcaption></figure><figure class="labx-shot"><button class="labx-image-open" data-labx-caption="ARP cache after deletion: entries fell from eight to three." data-labx-image="images/lab-evidence/l1-arp-delete.png" type="button"><img alt="ARP cache after deletion: entries fell from eight to three." loading="lazy" src="images/lab-evidence/l1-arp-delete.png"/><span>↗ Enlarge evidence</span></button><figcaption>ARP cache after deletion: entries fell from eight to three.</figcaption></figure><figure class="labx-shot"><button class="labx-image-open" data-labx-caption="Gateway mapping still present after ping; six entries shown." data-labx-image="images/lab-evidence/l1-arp-final.png" type="button"><img alt="Gateway mapping still present after ping; six entries shown." loading="lazy" src="images/lab-evidence/l1-arp-final.png"/><span>↗ Enlarge evidence</span></button><figcaption>Gateway mapping still present after ping; six entries shown.</figcaption></figure></div></section>
+<section class="card lab1-section reveal-on-scroll" data-lab-section="06" id="conclusion">
+<div class="section-headline"><span class="labx-section-number">06</span><span class="badge badge-emerald">Results &amp; Reports</span><h2>Final Results &amp; Conclusion</h2></div>
+<div class="lab1-results-grid">
+<article><span>01</span><div><h3>Network Identity</h3><p>The lab showed how IPv4, subnet masks, default gateways, DNS, DHCP, and MAC addresses identify a computer and determine how it communicates on a network.</p></div></article>
+<article><span>02</span><div><h3>Connectivity Testing</h3><p>Ping confirmed communication with the default gateway and showed low response times of 4–11 ms with a TTL of 64.</p></div></article>
+<article><span>03</span><div><h3>Routing Behavior</h3><p>Traceroute showed that packets can cross several intermediate devices and that routes or response times can change depending on network conditions.</p></div></article>
+<article><span>04</span><div><h3>ARP Behavior</h3><p>ARP showed how local IP addresses are mapped to MAC addresses. The cache changed after deletion, demonstrating that ARP information is temporary and can be rebuilt as network communication occurs.</p></div></article>
+<article><span>05</span><div><h3>Security Relevance</h3><p>Understanding these commands helps administrators troubleshoot connectivity, identify devices, inspect routes, and recognize unexpected network behavior that may require investigation.</p></div></article>
+</div>
+</section>
+<section class="card lab1-section reveal-on-scroll" data-lab-section="07" id="references">
+<div class="section-headline"><span class="labx-section-number">07</span><span class="badge badge-purple">Reference &amp; Acknowledgement</span><h2>Materials Used</h2></div>
+<div class="lab1-reference-list">
+<article><strong>Laboratory Report Template</strong><span>Course ID CPS 3498 • Instructor: Dr. Bin Hu</span></article>
+<article><strong>Lab 1: Identity and Security Procedure</strong><span>Course-provided procedure covering IP configuration, ping/tracert, and ARP.</span></article>
+<article><strong>Lab 1 Answers</strong><span>Recorded observations, network values, traceroute topology, and ARP results used to build this portfolio page.</span></article>
+</div>
+<div class="lab1-note"><strong>Acknowledgement:</strong> The provided answer document does not list outside assistance or additional online references, so none are claimed here.</div>
+</section><div class="labx-next"><a href="index.html">← Portfolio home</a><a href="lab2-network-configuration.html">Next lab →</a></div>
+</div>
+</main>
+<dialog aria-label="Lab evidence viewer" class="labx-lightbox"><div class="labx-lightbox-bar"><span>Evidence / Full size</span><button aria-label="Close image" class="labx-lightbox-close" type="button">×</button></div><img alt="Expanded lab evidence"/><p></p></dialog><footer class="site-footer"><div class="container"><div class="footer-bottom"><p>© <span id="current-year">2026</span> Jovens Vilbrun. All rights reserved.</p><p style="font-family:var(--font-mono);font-size:.8rem;color:var(--accent-cyan);">Lab 1 • Identity &amp; Security • TCP/IP Networking</p></div></div></footer>
+<script src="js/main.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/knowledge.js"></script>
+<script src="js/music-center.js"></script>
+<script src="js/chatbot.js"></script>
+<script defer="" src="js/lab-experience.js"></script></body>
+</html>

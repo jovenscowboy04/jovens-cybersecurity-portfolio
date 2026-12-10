@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Assignment 8: intrusion detection, security monitoring dashboard, and Jovens AI natural-language and voice website control." name="description"/>
+<title>Assignment 8 | Intrusion Detection &amp; AI Website Control</title>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="css/themes.css" rel="stylesheet"/>
+</head>
+<body>
+<header class="site-header">
+<div class="container nav-wrapper">
+<a class="site-logo" href="index.html"><span class="shield-icon">🛡️</span><span>Jovens<span class="tag">SEC-IT</span></span></a>
+<button aria-expanded="false" aria-label="Toggle navigation menu" class="nav-toggle">☰</button>
+<nav><ul class="nav-links">
+<li><a class="nav-login-link" href="login.html">Account</a></li>
+<li><a href="index.html">Home</a></li>
+<li><a href="about.html">About Me</a></li>
+<li><a href="technology.html">Technology</a></li>
+<li><a href="cybersecurity.html">Cybersecurity</a></li>
+<li><a href="digital-person.html">AI Digital Person</a></li>
+<li><a href="threat-model.html">Threat Model</a></li>
+<li><a href="secure-architecture.html">Secure Architecture</a></li>
+<li><a href="phishing-ml-project.html">Phishing ML</a></li>
+<li><a href="assignment6.html">Cross-Site Scripting (XSS) Security</a></li>
+<li><a href="assignment7.html">DoS/DDoS &amp; Availability</a></li>
+<li><a class="active" href="assignment8.html">Intrusion Detection &amp; AI Control</a></li>
+<li><a href="assignment9.html">Assignment 9 Research</a></li><li><a href="assignment10.html">Assignment 10 Evaluation</a></li><li><a href="assignment11.html">Assignment 11 Research Paper</a></li>
+<li><a href="lab1-identity-security.html">Lab 1: Identity &amp; Security</a></li>
+        <li><a href="lab2-network-configuration.html">Lab 2: Network Configuration</a></li><li><a href="lab3-network-transport-applications.html">Lab 3: Network Transport &amp; Apps</a></li><li><a href="lab4-port-scanning-vulnerabilities.html">Lab 4: Port Scanning</a></li><li><a href="lab5-password-cracking.html">Lab 5: Password Cracking</a></li>
+<li><a href="sql-injection-lab.html">SQL Injection Lab</a></li>
+</ul></nav>
+</div>
+</header>
+<div aria-hidden="true" class="gotham-fullpage-backdrop">
+<canvas id="gotham-ambient-canvas"></canvas><div class="gotham-moon"></div><div class="gotham-batsignal"><div class="batsignal-cone"></div><div class="batsignal-target"><svg class="batsignal-bat-svg" viewbox="0 0 100 50"><path d="M50,16 C53,10 56,8 58,14 C63,12 72,14 80,22 C78,25 72,26 68,26 C75,32 72,42 63,40 C58,34 54,34 50,38 C46,34 42,34 37,40 C28,42 25,32 32,26 C28,26 22,25 20,22 C28,14 37,12 42,14 C44,8 47,10 50,16 Z"></path></svg></div></div><div class="gotham-fog-fixed"></div>
+</div>
+<main class="a8-shell">
+<div class="container">
+<section class="page-hero-banner">
+<div class="hero-glass-card threat-hero">
+<span class="badge badge-cyan" style="margin-bottom:.6rem;">ASSIGNMENT 8</span>
+<h1 style="font-size:2.65rem;margin-bottom:.75rem;">Intrusion Detection &amp; <span class="gotham-glow-text">AI Website Control</span></h1>
+<p class="lead" style="color:#cbd5e1;line-height:1.75;">Security monitoring, intrusion-detection concepts, and Jovens AI voice/text control working together in one interactive cybersecurity portfolio.</p>
+<div class="a8-hero-meta"><span>Security monitoring</span><span>Natural-language control</span><span>Voice commands</span><span>Cybersecurity education</span><span>Browser-local demo data</span></div>
+</div>
+</section>
+<section class="card a8-section reveal-on-scroll" id="security-dashboard">
+<div class="section-headline"><span class="badge badge-red">Security Monitoring Dashboard</span><h2>Normal vs. Suspicious Website Activity</h2></div>
+<p class="card-text">This dashboard combines the portfolio's browser-local login security log with safe synthetic IDS events. It does not inspect real network packets or collect a visitor's real IP address. The sample addresses use documentation-only ranges for demonstration.</p>
+<div class="a8-dashboard-grid">
+<div class="a8-metric"><span class="label">Total Login Attempts</span><strong id="a8-total-logins">0</strong><small>From local login history</small></div>
+<div class="a8-metric"><span class="label">Failed Login Attempts</span><strong id="a8-failed-logins">0</strong><small>Potential auth anomaly</small></div>
+<div class="a8-metric"><span class="label">Suspicious IPs</span><strong id="a8-suspicious-ips">0</strong><small>Synthetic demo addresses</small></div>
+<div class="a8-metric"><span class="label">Detected Attacks</span><strong id="a8-detected-attacks">0</strong><small>Demo detection categories</small></div>
+<div class="a8-metric"><span class="label">Security Events</span><strong id="a8-security-events">0</strong><small>Local + demo IDS events</small></div>
+<div class="a8-metric threat" data-level="high" id="a8-threat-card"><span class="label">Threat Level</span><strong id="a8-threat-level">HIGH</strong><small><span class="a8-status-dot"></span>Updated <span id="a8-last-updated">now</span></small></div>
+</div>
+<div class="a8-dashboard-toolbar">
+<button id="a8-refresh" type="button">Refresh Dashboard</button>
+<button id="a8-simulate" type="button">Generate Safe Suspicious Demo Events</button>
+<button id="a8-reset" type="button">Reset Demo Events</button>
+<span class="a8-safe-note">Safe simulation only — no real attack traffic is generated.</span>
+</div>
+<div class="a8-table-wrap">
+<table aria-label="Security event log" class="a8-table">
+<thead><tr><th>Time</th><th>Source</th><th>Category</th><th>Event</th><th>Severity</th></tr></thead>
+<tbody id="a8-event-rows"></tbody>
+</table>
+</div>
+</section>
+<section class="card a8-section reveal-on-scroll">
+<div class="section-headline"><span class="badge badge-cyan">Analysis</span><h2>Normal vs. Suspicious Behavior</h2></div>
+<div class="a8-compare-grid">
+<article class="a8-compare"><h3>✓ Normal Behavior</h3><ul><li>Successful sign-in from an expected account.</li><li>Steady page requests without sudden spikes.</li><li>Normal navigation between portfolio pages.</li><li>Input that follows the expected format.</li><li>Low event frequency with no repeated errors.</li></ul></article>
+<article class="a8-compare"><h3>⚠ Suspicious Behavior</h3><ul><li>Repeated failed-login attempts.</li><li>Rapid traffic increases that differ from the normal baseline.</li><li>Script-like or unusual input patterns.</li><li>Multiple warnings from the same source in a short period.</li><li>Critical availability or authentication events.</li></ul></article>
+</div>
+<div class="a8-demo-callout" style="margin-top:1rem;"><strong>Detection idea:</strong> A basic IDS can compare current behavior to expected patterns and raise an alert when thresholds are exceeded. In a production environment this would use authenticated server logs, network telemetry, SIEM data, and carefully tuned detection rules.</div>
+</section>
+<section class="card a8-section reveal-on-scroll" id="ai-control">
+<div class="section-headline"><span class="badge badge-purple">Jovens AI</span><h2>AI Website Control</h2></div>
+<div class="a8-avatar-demo">
+<img alt="Jovens AI digital assistant" src="images/profile-avatar.png"/>
+<div>
+<h3 style="margin-top:0;">Voice and text control are active</h3>
+<p class="card-text">Jovens AI is the digital assistant for this website. Users can type or speak naturally, and the assistant performs only approved actions inside the portfolio.</p>
+<p class="card-text">Open <strong>Ask Jovens AI</strong> and use text or the microphone. The assistant can also speak its answers aloud.</p>
+</div>
+</div>
+<div class="a8-feature-grid a8-function-grid">
+<article class="a8-feature"><h3>Appearance Control</h3><p class="card-text">Changes the site background/theme and adjusts text size through natural-language commands.</p></article>
+<article class="a8-feature"><h3>Website Navigation</h3><p class="card-text">Opens portfolio sections and assignments when the user asks to go to a page.</p></article>
+<article class="a8-feature"><h3>Media Control</h3><p class="card-text">Starts or pauses the cybersecurity training video and controls the website music player through voice or text.</p></article>
+<article class="a8-feature"><h3>Music Center</h3><p class="card-text">Loads selected Spotify songs and provides a separate hands-free website music track for play, pause, stop, and volume commands.</p></article>
+<article class="a8-feature"><h3>Security Dashboard</h3><p class="card-text">Opens the monitoring dashboard, reports the threat level, and can generate safe demonstration events.</p></article>
+<article class="a8-feature"><h3>Cybersecurity Q&amp;A</h3><p class="card-text">Answers security questions using the knowledge built from this portfolio's assignments.</p></article>
+<article class="a8-feature"><h3>Reset Controls</h3><p class="card-text">Restores the original appearance and resets the safe dashboard demonstration when requested.</p></article>
+</div>
+</section>
+<section class="card a8-section reveal-on-scroll" id="music-center">
+<div class="section-headline"><span class="badge badge-purple">Voice-Controlled Music</span><h2>Jovens AI Music Center</h2></div>
+<p class="card-text">Jovens AI can directly control the original website instrumental below with commands such as <strong>“Play music,” “Pause music,” “Stop music,” “Volume up,”</strong> and <strong>“Volume down.”</strong> The Spotify library lets Jovens AI load a specific requested song into the official Spotify player.</p>
+<div class="a8-music-demo">
+<div class="a8-music-orb" aria-hidden="true"><span>♪</span></div>
+<div class="a8-music-demo-copy">
+<span class="badge badge-cyan">WEBSITE AUDIO</span>
+<h3>Cyber Pulse</h3>
+<p>Original instrumental demo track created for Assignment 8 voice-control testing.</p>
+<div class="a8-music-controls">
+<button id="jovens-music-play" type="button">▶ Play</button>
+<button id="jovens-music-pause" type="button">⏸ Pause</button>
+<button id="jovens-music-stop" type="button">⏹ Stop</button>
+<button id="jovens-music-volume-down" type="button">🔉 Volume Down</button>
+<button id="jovens-music-volume-up" type="button">🔊 Volume Up</button>
+</div>
+<p class="a8-music-status" id="jovens-demo-audio-status">Ready: Cyber Pulse</p>
+<audio id="jovens-demo-audio" preload="metadata" loop><source src="audio/cyber-pulse-original.mp3" type="audio/mpeg"/></audio>
+</div>
+</div>
+<div class="a8-spotify-layout">
+<div class="a8-track-panel">
+<div class="a8-track-panel-head"><span class="badge badge-cyan">SPOTIFY LIBRARY</span><h3>Choose a song</h3></div>
+<div class="a8-track-grid">
+<button type="button" data-music-track="give-me-mercy"><strong>Give Me Mercy</strong><span>The Weeknd</span></button>
+<button type="button" data-music-track="one-more-time"><strong>One More Time</strong><span>Daft Punk</span></button>
+<button type="button" data-music-track="mewtwo"><strong>mewtwo</strong><span>Ken Carson</span></button>
+<button type="button" data-music-track="wake-me-up"><strong>Wake Me Up</strong><span>The Weeknd feat. Justice</span></button>
+<button type="button" data-music-track="let-it-happen"><strong>Let It Happen</strong><span>Tame Impala</span></button>
+<button type="button" data-music-track="wait"><strong>Wait</strong><span>Maroon 5</span></button>
+<button type="button" data-music-track="alexa-loves-it"><strong>Alexa Loves It</strong><span>Tory Lanez</span></button>
+<button type="button" data-music-track="sweet-home"><strong>Sweet Home</strong><span>Don Toliver</span></button>
+<button type="button" data-music-track="durango"><strong>Durango</strong><span>Pz'</span></button>
+<button type="button" data-music-track="nangs"><strong>Nangs</strong><span>Tame Impala</span></button>
+</div>
+</div>
+<div class="a8-spotify-player-card">
+<div class="a8-now-playing"><span>Loaded in Spotify</span><strong id="jovens-spotify-now-title">Give Me Mercy</strong><small id="jovens-spotify-now-artist">The Weeknd</small></div>
+<iframe id="jovens-spotify-player" title="Spotify music player" src="https://open.spotify.com/embed/track/3qGiNlNOuGjVocanXiM7mB?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+<a id="jovens-spotify-open-link" class="a8-spotify-link" href="https://open.spotify.com/track/3qGiNlNOuGjVocanXiM7mB" target="_blank" rel="noopener noreferrer">Open this song in Spotify ↗</a>
+<p class="a8-spotify-note">Jovens AI can load a requested Spotify song into this player. Playback inside Spotify is started with Spotify's own Play control.</p>
+</div>
+</div>
+</section>
+
+<section class="card a8-section reveal-on-scroll" id="training-video">
+<div class="section-headline"><span class="badge badge-red">Voice-Controlled Media</span><h2>Cybersecurity Training Video</h2></div>
+<p class="card-text">This is the AI-generated “Cyber Siege” movie from Assignment 7. Jovens AI can start or pause it through a typed or spoken command on this page.</p>
+<div class="a8-video-frame"><video controls="" id="a8-training-video" playsinline="" preload="metadata"><source src="videos/assignment7-ddos-ai-movie.mp4" type="video/mp4"/>Your browser does not support HTML5 video.</video></div>
+</section>
+<section class="card a8-section reveal-on-scroll" id="security-assistant">
+<div class="section-headline"><span class="badge badge-cyan">Cybersecurity Assistant</span><h2>Computer Security Answers</h2></div>
+<p class="card-text">These are the security topics Jovens AI is built to explain. The chatbot can answer these questions and handle follow-up questions in clear language.</p>
+<div class="a8-answer-list">
+<details class="a8-answer" open="">
+<summary>What is phishing, and how can I recognize a phishing email?</summary>
+<p>Phishing is a social-engineering attack that tries to trick someone into giving up passwords, payment information, or other sensitive data. Warning signs include an unusual sender address, urgent threats, unexpected attachments, requests for login information, spelling or grammar problems, and links whose real destination does not match the visible text. When unsure, do not use the message link; open the company's official website or contact the sender another way.</p>
+</details>
+<details class="a8-answer">
+<summary>How can I create a strong password?</summary>
+<p>Use a long, unique password for every account. A password manager can generate and store strong random passwords so the same password is not reused. Enable multi-factor authentication when it is available, because a stolen password alone will then be less useful to an attacker.</p>
+</details>
+<details class="a8-answer">
+<summary>What is a denial-of-service (DoS) attack?</summary>
+<p>A DoS attack tries to make a website or service unavailable by overwhelming it with traffic or requests from one main source. The goal is usually to consume resources so legitimate users cannot access the service.</p>
+</details>
+<details class="a8-answer">
+<summary>What is the difference between DoS and DDoS attacks?</summary>
+<p>A DoS attack normally comes from one attacking source, while a DDoS attack uses many devices or systems at the same time. DDoS attacks are often harder to block because malicious traffic is distributed across many sources and can resemble legitimate traffic.</p>
+</details>
+<details class="a8-answer">
+<summary>How can I protect my computer from malware?</summary>
+<p>Keep the operating system and applications updated, use reputable security software, avoid unknown downloads and attachments, use least-privilege accounts, enable a firewall, and keep important files backed up. If something looks suspicious, stop interacting with it and scan the device before continuing.</p>
+</details>
+<details class="a8-answer">
+<summary>What is SQL injection?</summary>
+<p>SQL injection happens when untrusted input is inserted directly into a database query and changes what the query does. Applications reduce this risk by using prepared statements or parameterized queries, validating input, limiting database permissions, and avoiding dynamic query construction with raw user input.</p>
+</details>
+<details class="a8-answer">
+<summary>How does multi-factor authentication work?</summary>
+<p>Multi-factor authentication requires more than one type of proof before access is granted. For example, a password can be combined with an authenticator-app code or security key. This adds protection because an attacker who steals only the password still lacks the second factor.</p>
+</details>
+<details class="a8-answer">
+<summary>What should I do if I suspect my computer has been hacked?</summary>
+<p>Disconnect the device from the network if an active compromise is suspected, avoid deleting evidence, run trusted security scans, update the system, and change important passwords from a separate trusted device. Review account activity, enable MFA, restore from a known-good backup if necessary, and report the incident to the appropriate administrator or service provider.</p>
+</details>
+<details class="a8-answer">
+<summary>How can I protect my personal information online?</summary>
+<p>Share only the information that is necessary, use unique passwords and MFA, review privacy settings, keep devices updated, avoid entering sensitive information on untrusted sites, and be careful with public posts that reveal location, schedules, account recovery information, or other personal details.</p>
+</details>
+<details class="a8-answer">
+<summary>How can I identify a suspicious website?</summary>
+<p>Check the domain carefully for misspellings or extra characters, be cautious of unexpected login requests and unrealistic offers, and look for broken pages or inconsistent branding. HTTPS is useful for encryption but does not prove a site is trustworthy, so the domain and context still need to be checked.</p>
+</details>
+</div>
+</section>
+
+
+
+
+</div>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-bottom"><p>© <span id="current-year">2026</span> Jovens Vilbrun. All rights reserved.</p><p style="font-family:var(--font-mono);font-size:.8rem;color:var(--accent-cyan);">Assignment 8 • Intrusion Detection • Jovens AI</p></div></div></footer>
+<button aria-expanded="false" aria-label="Open AI Assistant" class="chatbot-launcher-btn" id="chatbot-launcher"><span class="launcher-pulse-dot"></span><span>Ask Jovens AI</span></button>
+<div aria-labelledby="chatbot-title" aria-modal="true" class="chatbot-window" id="chatbot-window" role="dialog">
+<div class="chatbot-header"><div class="chatbot-header-info"><div aria-hidden="true" class="jovens-ai-avatar header-avatar"><img alt="" src="images/profile-avatar.png"/></div><div><div class="chatbot-header-title" id="chatbot-title">Jovens AI</div><div class="chatbot-status"><span id="chatbot-status-dot" style="display:inline-block;width:7px;height:7px;background:#10b981;border-radius:50%;"></span><span id="chatbot-status-text">Local Knowledge Mode</span></div></div></div><div class="chatbot-header-actions"><span class="mode-badge local-active" id="chatbot-mode-badge">Offline</span><button aria-label="Settings" class="chatbot-settings-btn" id="chatbot-settings-toggle" title="AI Model &amp; Key Settings">⚙️</button><button aria-label="Close Chatbot" class="chatbot-close-btn" id="chatbot-close">×</button></div></div>
+<div class="chatbot-settings-panel" id="chatbot-settings-panel"><div class="settings-panel-title"><span>⚡ Connect Google Gemini AI</span></div><p class="settings-panel-desc">Optional generative AI mode. Your local Assignment 8 demo works without an API key.</p><div class="settings-input-group"><input autocomplete="off" class="settings-input" id="settings-api-key" placeholder="Paste Gemini API Key" type="password"/><button class="settings-btn-save" id="settings-save-key">Save</button><button class="settings-btn-clear" id="settings-clear-key">Clear</button></div></div>
+<div aria-label="Jovens AI digital avatar" class="jovens-ai-portrait-stage"><div class="jovens-ai-avatar portrait-avatar"><img alt="Jovens AI avatar based on Jovens" src="images/profile-avatar.png"/></div><div class="jovens-ai-portrait-copy"><strong>Jovens AI</strong><span>Assignment 8 security assistant</span><small>Use text or voice to control approved website functions and ask security questions.</small></div></div>
+<div class="chatbot-messages" id="chatbot-messages"></div><div class="chatbot-chips" id="chatbot-chips"></div>
+<div class="chatbot-input-bar"><input autocomplete="off" id="chatbot-input" placeholder="Say a website command or ask a security question..." type="text"/><button aria-label="Speech to text" class="chatbot-mic-btn" id="chatbot-mic-btn" title="Click to speak" type="button">🎤</button><button aria-label="Toggle text to speech" class="chatbot-mic-btn" id="chatbot-tts-btn" title="Toggle spoken replies" type="button">🔊</button><button aria-label="Send Message" class="chatbot-send-btn" id="chatbot-send">➤</button></div>
+</div>
+<script src="js/themes.js"></script>
+<script src="js/knowledge.js"></script>
+<script src="js/main.js"></script>
+<script src="js/assignment8.js"></script>
+<script src="js/music-center.js"></script>
+<script src="js/chatbot.js"></script>
+</body>
+</html>

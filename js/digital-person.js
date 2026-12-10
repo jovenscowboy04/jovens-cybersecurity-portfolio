@@ -370,6 +370,7 @@
       [/cybersecurity/, 'cybersecurity.html', 'Cybersecurity'],
       [/threat model/, 'threat-model.html', 'Threat Model'],
       [/secure architecture|architecture/, 'secure-architecture.html', 'Secure Architecture'],
+      [/lab 1|identity and security|identity security|ipconfig|traceroute|arp lab/, 'lab1-identity-security.html', 'Lab 1: Identity & Security'],
       [/sql injection|sql lab/, 'sql-injection-lab.html', 'SQL Injection Lab'],
       [/phishing( ml| machine learning)?/, 'phishing-ml-project.html', 'Phishing ML Project'],
       [/digital person|jovens ai/, 'digital-person.html', 'AI Digital Person'],

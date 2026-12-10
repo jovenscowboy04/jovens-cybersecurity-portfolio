@@ -252,6 +252,7 @@ Guidelines for your responses:
 
   // Persistent Theme Customization & File System State
   const THEME_STORAGE_KEY = "cyberbot_custom_theme";
+  const FONT_SIZE_STORAGE_KEY = "cyberbot_font_size";
   let directoryHandle = null;
 
   function loadPersistedStyles() {
@@ -266,6 +267,10 @@ Guidelines for your responses:
   }
   // Initialize saved styles immediately
   loadPersistedStyles();
+  try {
+    const savedFontSize = localStorage.getItem(FONT_SIZE_STORAGE_KEY);
+    if (savedFontSize) document.documentElement.style.fontSize = savedFontSize;
+  } catch (_) {}
 
   function applyLiveThemeStyle(prop, val) {
     document.documentElement.style.setProperty(prop, val);
@@ -279,6 +284,8 @@ Guidelines for your responses:
   function resetLiveThemeStyles() {
     try {
       localStorage.removeItem(THEME_STORAGE_KEY);
+      localStorage.removeItem(FONT_SIZE_STORAGE_KEY);
+      document.documentElement.style.fontSize = "";
       location.reload();
     } catch (e) {}
   }
@@ -479,8 +486,30 @@ Guidelines for your responses:
     return text;
   }
 
+  // Ensure the floating Jovens AI widget is available on every portfolio page
+  // that loads chatbot.js. Pages with their own markup (Home / Assignment 8)
+  // keep that markup; all other pages receive this shared widget automatically.
+  function ensureChatbotWidget() {
+    if (document.getElementById("chatbot-launcher")) return;
+    document.body.insertAdjacentHTML("beforeend", `
+      <button id="chatbot-launcher" class="chatbot-launcher-btn" aria-label="Open AI Assistant" aria-expanded="false">
+        <span class="launcher-pulse-dot"></span><span>Ask Jovens AI</span>
+      </button>
+      <div id="chatbot-window" class="chatbot-window" role="dialog" aria-modal="true" aria-labelledby="chatbot-title">
+        <div class="chatbot-header">
+          <div class="chatbot-header-info"><div class="jovens-ai-avatar header-avatar" aria-hidden="true"><img src="images/profile-avatar.png" alt=""></div><div><div id="chatbot-title" class="chatbot-header-title">Jovens AI</div><div class="chatbot-status"><span id="chatbot-status-dot" style="display:inline-block;width:7px;height:7px;background:#10b981;border-radius:50%;"></span><span id="chatbot-status-text">Local Knowledge Mode</span></div></div></div>
+          <div class="chatbot-header-actions"><span id="chatbot-mode-badge" class="mode-badge local-active">Offline</span><button id="chatbot-settings-toggle" class="chatbot-settings-btn" title="AI Model & Key Settings" aria-label="Settings">⚙️</button><button id="chatbot-close" class="chatbot-close-btn" aria-label="Close Chatbot">&times;</button></div>
+        </div>
+        <div id="chatbot-settings-panel" class="chatbot-settings-panel"><div class="settings-panel-title"><span>⚡ Connect Google Gemini AI</span></div><p class="settings-panel-desc">Optional generative AI mode. Local portfolio and cybersecurity knowledge works without an API key.</p><div class="settings-input-group"><input type="password" id="settings-api-key" class="settings-input" placeholder="Paste Gemini API Key" autocomplete="off"><button id="settings-save-key" class="settings-btn-save">Save</button><button id="settings-clear-key" class="settings-btn-clear">Clear</button></div></div>
+        <div class="jovens-ai-portrait-stage" aria-label="Jovens AI digital avatar"><div class="jovens-ai-avatar portrait-avatar"><img src="images/profile-avatar.png" alt="Jovens AI avatar based on Jovens"></div><div class="jovens-ai-portrait-copy"><strong>Jovens AI</strong><span>Portfolio security assistant</span><small>Ask by text or voice. I can explain projects, answer security questions, and control approved website features.</small></div></div>
+        <div id="chatbot-messages" class="chatbot-messages"></div><div id="chatbot-chips" class="chatbot-chips"></div>
+        <div class="chatbot-input-bar"><input type="text" id="chatbot-input" placeholder="Ask a security question or give a website command..." autocomplete="off"><button type="button" id="chatbot-mic-btn" class="chatbot-mic-btn" title="Click to speak" aria-label="Speech to text">🎤</button><button type="button" id="chatbot-tts-btn" class="chatbot-mic-btn" title="Toggle spoken replies" aria-label="Toggle text to speech">🔊</button><button id="chatbot-send" class="chatbot-send-btn" aria-label="Send Message">&#x27A4;</button></div>
+      </div>`);
+  }
+
   // DOM Interaction Setup
   document.addEventListener("DOMContentLoaded", () => {
+    ensureChatbotWidget();
     const launcher = document.getElementById("chatbot-launcher");
     const windowEl = document.getElementById("chatbot-window");
     const closeBtn = document.getElementById("chatbot-close");
@@ -726,6 +755,133 @@ Guidelines for your responses:
         }
       }
 
+      // Assignment 8: authorized natural-language website controls
+      if (/\b(make|increase|set)\b.*\b(text|font)\b.*\b(larger|bigger|large)\b/i.test(lower) || /\bmake the text larger\b/i.test(lower)) {
+        document.documentElement.style.fontSize = "18px";
+        try { localStorage.setItem(FONT_SIZE_STORAGE_KEY, "18px"); } catch (_) {}
+        return { response: "🔎 **Text enlarged.** I increased the website text size for easier reading.", suggestions: ["Make the text smaller", "Restore the original appearance", "Show me the security dashboard"] };
+      }
+
+      if (/\b(make|decrease|set)\b.*\b(text|font)\b.*\b(smaller|small)\b/i.test(lower)) {
+        document.documentElement.style.fontSize = "15px";
+        try { localStorage.setItem(FONT_SIZE_STORAGE_KEY, "15px"); } catch (_) {}
+        return { response: "🔎 **Text reduced.** I decreased the website text size.", suggestions: ["Make the text larger", "Restore the original appearance", "Show me the security dashboard"] };
+      }
+
+      // Assignment 8 music controls + Spotify song loader
+      const requestedSpotifyTrack = [
+        { key: "give-me-mercy", title: "Give Me Mercy", pattern: /\b(give me mercy|mercy by the weeknd)\b/i },
+        { key: "one-more-time", title: "One More Time", pattern: /\bone more time\b/i },
+        { key: "mewtwo", title: "mewtwo", pattern: /\bmewtwo\b/i },
+        { key: "wake-me-up", title: "Wake Me Up", pattern: /\bwake me up\b/i },
+        { key: "let-it-happen", title: "Let It Happen", pattern: /\blet it happen\b/i },
+        { key: "wait", title: "Wait", pattern: /\bwait(?: by maroon 5| maroon 5)?\b/i },
+        { key: "alexa-loves-it", title: "Alexa Loves It", pattern: /\balexa loves it\b/i },
+        { key: "sweet-home", title: "Sweet Home", pattern: /\bsweet home\b/i },
+        { key: "durango", title: "Durango", pattern: /\bdurango\b/i },
+        { key: "nangs", title: "Nangs", pattern: /\bnangs\b/i }
+      ].find(item => item.pattern.test(lower));
+
+      if (requestedSpotifyTrack && /\b(play|load|show|open|put on|listen to)\b/i.test(lower)) {
+        if (window.JovensMusic) {
+          const track = window.JovensMusic.loadSpotifyTrack(requestedSpotifyTrack.key);
+          if (track) {
+            return {
+              response: `🎵 **${track.title} by ${track.artist} loaded in Spotify.** I moved the page to the Music Center. Use Spotify's Play button in the embedded player to start the song.`,
+              suggestions: ["Play music", "Pause music", "Load Nangs", "Load One More Time"]
+            };
+          }
+          window.JovensMusic.queueSpotifyTrack(requestedSpotifyTrack.key);
+        }
+        try { localStorage.setItem("jovens_pending_spotify_track", requestedSpotifyTrack.key); } catch (_) {}
+        return {
+          response: `🎵 Opening the **Assignment 8 Music Center** and loading **${requestedSpotifyTrack.title}** in Spotify…`,
+          suggestions: ["Assignment 8", "Play music"],
+          navigateTo: "assignment8.html#music-center"
+        };
+      }
+
+      if (/\b(show|open|view|take me to)\b.*\b(music|music center|spotify|songs)\b/i.test(lower)) {
+        if (window.JovensMusic) {
+          window.JovensMusic.focusMusic();
+          return { response: "🎧 **Music Center opened.** You can use the original voice-controlled Cyber Pulse track or load one of the Spotify songs.", suggestions: ["Play music", "Load Give Me Mercy", "Load Mewtwo", "Load Nangs"] };
+        }
+        return { response: "Opening the **Assignment 8 Music Center**…", suggestions: ["Play music", "Load Give Me Mercy"], navigateTo: "assignment8.html#music-center" };
+      }
+
+      if (/\b(play|start|resume)\b.*\b(music|background music|cyber pulse|website music)\b/i.test(lower) || /^play music[.!]?$/i.test(lower)) {
+        if (window.JovensMusic) {
+          const result = await window.JovensMusic.playDemo();
+          window.JovensMusic.focusMusic();
+          return { response: result.ok ? "▶️ **Music started.** Cyber Pulse is now playing through the website audio player." : `🎵 **Music player ready.** ${result.message}`, suggestions: ["Pause music", "Volume down", "Load Give Me Mercy", "Load Mewtwo"] };
+        }
+        return { response: "The voice-controlled music player is on **Assignment 8**. Opening the Music Center now…", suggestions: ["Play music", "Load One More Time"], navigateTo: "assignment8.html#music-center" };
+      }
+
+      if (/\b(pause)\b.*\b(music|cyber pulse|website music)\b/i.test(lower) || /^pause music[.!]?$/i.test(lower)) {
+        if (window.JovensMusic?.pauseDemo()) return { response: "⏸️ **Music paused.**", suggestions: ["Play music", "Volume up", "Load Nangs"] };
+      }
+
+      if (/\b(stop)\b.*\b(music|cyber pulse|website music)\b/i.test(lower) || /^stop music[.!]?$/i.test(lower)) {
+        if (window.JovensMusic?.stopDemo()) return { response: "⏹️ **Music stopped and reset to the beginning.**", suggestions: ["Play music", "Load Let It Happen", "Show music center"] };
+      }
+
+      if (/\b(volume up|turn (the )?music up|make (the )?music louder|increase (the )?volume)\b/i.test(lower)) {
+        const pct = window.JovensMusic?.adjustVolume(0.15);
+        if (pct != null) return { response: `🔊 **Music volume increased to ${pct}%.**`, suggestions: ["Volume down", "Pause music", "Load Sweet Home"] };
+      }
+
+      if (/\b(volume down|turn (the )?music down|make (the )?music quieter|decrease (the )?volume|lower (the )?volume)\b/i.test(lower)) {
+        const pct = window.JovensMusic?.adjustVolume(-0.15);
+        if (pct != null) return { response: `🔉 **Music volume lowered to ${pct}%.**`, suggestions: ["Volume up", "Pause music", "Load Durango"] };
+      }
+
+      if (/\b(play|start)\b.*\b(cybersecurity|security|ddos|cyber siege|training)\b.*\b(video|movie)\b/i.test(lower) || /\bplay the cybersecurity training video\b/i.test(lower)) {
+        const video = document.getElementById("a8-training-video");
+        if (video) {
+          document.getElementById("training-video")?.scrollIntoView({ behavior: "smooth", block: "center" });
+          try { await video.play(); } catch (_) {}
+          return { response: "▶️ **Cybersecurity training video started.** I also moved the page to the video section.", suggestions: ["Pause the cybersecurity training video", "Show me the security dashboard", "What is a DDoS attack?"] };
+        }
+        return { response: "The voice-controlled training video is on **Assignment 8**. Opening that page now…", suggestions: ["Assignment 8", "What is DDoS?"] , navigateTo: "assignment8.html#training-video" };
+      }
+
+      if (/\b(pause|stop)\b.*\b(cybersecurity|security|ddos|cyber siege|training)\b.*\b(video|movie)\b/i.test(lower)) {
+        const video = document.getElementById("a8-training-video");
+        if (video) { video.pause(); return { response: "⏸️ **Cybersecurity training video paused.**", suggestions: ["Play the cybersecurity training video", "Show me the security dashboard"] }; }
+      }
+
+      if (/\b(show|open|view|take me to)\b.*\b(security dashboard|monitoring dashboard|threat dashboard)\b/i.test(lower)) {
+        if (window.JovensA8) {
+          const metrics = window.JovensA8.focusDashboard();
+          return { response: `🛡️ **Security dashboard opened.** Current demo threat level: **${metrics.threatLevel}** with **${metrics.securityEvents}** security events.`, suggestions: ["Simulate suspicious traffic", "What is intrusion detection?", "Open Assignment 7"] };
+        }
+        setTimeout(() => { window.location.href = "assignment8.html#security-dashboard"; }, 650);
+        return { response: "Opening the **Assignment 8 Security Monitoring Dashboard**…", suggestions: ["Assignment 8", "What is intrusion detection?"] };
+      }
+
+      if (/\b(simulate|generate|show)\b.*\b(suspicious|attack|anomalous)\b.*\b(traffic|event|events|activity)\b/i.test(lower) || /\bsimulate suspicious traffic\b/i.test(lower)) {
+        if (window.JovensA8) {
+          const metrics = window.JovensA8.simulateSuspicious();
+          window.JovensA8.focusDashboard();
+          return { response: `🚨 **Safe suspicious-event simulation complete.** No real attack traffic was generated. The demo threat level is now **${metrics.threatLevel}**.`, suggestions: ["Show me the security dashboard", "Reset security dashboard", "What is a DDoS attack?"] };
+        }
+        setTimeout(() => { window.location.href = "assignment8.html#security-dashboard"; }, 650);
+        return { response: "Opening Assignment 8 so I can run the safe browser-local suspicious-event simulation.", suggestions: ["Assignment 8"] };
+      }
+
+      if (/\b(reset|clear)\b.*\b(security dashboard|demo events|ids demo|monitoring demo)\b/i.test(lower)) {
+        if (window.JovensA8) {
+          const metrics = window.JovensA8.resetDemo();
+          return { response: `✅ **Security demo reset.** The safe baseline events were restored. Current threat level: **${metrics.threatLevel}**.`, suggestions: ["Simulate suspicious traffic", "Show me the security dashboard"] };
+        }
+      }
+
+      if (/\b(what|show|tell me).*\bthreat level\b/i.test(lower) && window.JovensA8) {
+        const metrics = window.JovensA8.getMetrics();
+        return { response: `🛡️ The current **demo threat level is ${metrics.threatLevel}**. The dashboard has ${metrics.securityEvents} total security events, including ${metrics.failedLogins} failed login attempt(s).`, suggestions: ["Show me the security dashboard", "Simulate suspicious traffic"] };
+      }
+
       // 1. Check for Major Structural Changes / Deletion
       const isMajorStructural = /(delete|remove|clear|destroy)\s+(page|section|content|coursework|about|project|reflection|qa|header|footer)/i.test(lower);
       if (isMajorStructural) {
@@ -745,7 +901,7 @@ Guidelines for your responses:
       }
 
       // 2. Reset Theme / Styles
-      if (/(reset|default)\s+(theme|styles?|colors?)/i.test(lower)) {
+      if (/(reset|default)\s+(theme|styles?|colors?)/i.test(lower) || /restore (the )?original appearance/i.test(lower)) {
         resetLiveThemeStyles();
         return {
           response: "🔄 **Theme Reset:** Restored all colors, fonts, and layouts to the default cybersecurity dark cyber-slate palette.",
@@ -897,6 +1053,7 @@ Guidelines for your responses:
           appendRawMessage("bot", designResult.confirmHtml);
         }
         renderChips(designResult.suggestions || ["Reset website styles", "Change accent to purple", "Tell me about Jovens"]);
+        if (designResult.navigateTo) setTimeout(() => { window.location.href = designResult.navigateTo; }, 700);
         return;
       }
 
