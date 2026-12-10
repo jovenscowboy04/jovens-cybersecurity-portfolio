@@ -185,6 +185,10 @@ const PORTFOLIO_KNOWLEDGE = {
       title: "Assignment 8 - Intrusion Detection & AI Website Control",
       description: "A browser-local security monitoring dashboard combined with Jovens AI natural-language and voice controls for authorized website actions and cybersecurity education."
     },
+    assignment12: {
+      url: "assignment12.html", title: "Assignment 12 - Final Research Paper & Project",
+      description: "Final research paper, Kaggle dataset, coursework directory, results, course reflection and presentation walkthrough."
+    },
     assignment11: {
       url: "assignment11.html",
       title: "Assignment 11 - Research Paper & Cross-Dataset Evaluation",
@@ -371,6 +375,13 @@ function findPortfolioAnswer(rawQuery) {
     };
   }
 
+
+  if (/\b(go to|take me to|navigate to|open|show me|visit|switch to)\b.*(assignment 12|final project|final presentation)/i.test(query) || query === "assignment 12" || query === "final project") {
+    return {answer: "Opening Assignment 12: Final Research Paper & Project.", action: "navigate", actionData: {url: "assignment12.html", pageName: "Assignment 12"}, category: "navigation"};
+  }
+  if (/\b(assignment 12|final project|final presentation|course reflection)\b/i.test(query)) {
+    return {answer: "Assignment 12 brings together the final six-page research paper, selected Kaggle dataset, semester coursework, research findings, course reflection, and presentation walkthrough. The paper reports 81.55% internal and 40.46% external balanced accuracy for CBSE; external results remain conditional on inferred labels.", category: "assignment12"};
+  }
 
   if (/\b(go to|take me to|navigate to|open|show me|visit|switch to)\b.*(assignment 11|research paper|cross-dataset|phishing research|cbse)/i.test(query) && !/assignment 9/i.test(query) || query === "assignment 11") {
     return {answer: "Opening Assignment 11: Research Paper & Cross-Dataset Evaluation.", action: "navigate", actionData: {url: "assignment11.html", pageName: "Assignment 11"}, category: "navigation"};

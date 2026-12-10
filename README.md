@@ -95,3 +95,10 @@ Added a report page with the supplied results, three-experiment comparison, evid
 - Added `assignment11.html`, linked from every page.
 - Replaced the older linked PDF in Assignment 9 and 10 with the current six-page paper. Earlier experimental dashboards remain clearly labeled as historical.
 - Includes publication figures, CSV metrics, assignment guidelines, and experiment packages.
+
+## Version 25.15 — Assignment 12 final project
+- Start at `index.html` or `assignment12.html` for the final project, coursework directory, final paper, selected Kaggle dataset, course reflection and presentation walkthrough.
+- Preserves the current six-page paper and earlier experimental evidence.
+- All paths are relative for GitHub Pages project hosting. Static demonstrations work without server functions; Netlify AI endpoints require separate configuration and may not run on GitHub Pages.
+- Login is a browser-local role simulation using fictional demonstration credentials; do not use real passwords. Review historical lab screenshots, reports and experiment archives for personal information before publishing publicly.
+- Serve locally using `python -m http.server 8000` from the site folder.

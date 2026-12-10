@@ -83,8 +83,8 @@
     const usersTable = document.getElementById('demo-users-body');
     if (usersTable && session.role === 'admin') {
       const users = [
-        { name: 'Jovens Vilbrun', email: 'vilbrunj@kean.edu', role: 'Regular User', status: 'Active' },
-        { name: 'Jovens Admin', email: 'jovensadmin.demo.com', role: 'Administrator', status: 'Active' }
+        { name: 'Jovens Vilbrun', email: 'student@example.invalid', role: 'Regular User', status: 'Active' },
+        { name: 'Jovens Admin', email: 'admin@example.invalid', role: 'Administrator', status: 'Active' }
       ];
       usersTable.innerHTML = users.map((user) => `
         <tr>

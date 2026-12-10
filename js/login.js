@@ -1,14 +1,14 @@
 (() => {
   const USERS = [
     {
-      email: 'vilbrunj@kean.edu',
-      password: '555153',
+      email: 'student@example.invalid',
+      password: 'DemoOnly-2026!',
       role: 'user',
       name: 'Jovens Vilbrun'
     },
     {
-      email: 'jovensadmin.demo.com',
-      password: '555153',
+      email: 'admin@example.invalid',
+      password: 'DemoOnly-2026!',
       role: 'admin',
       name: 'Jovens Admin'
     }
