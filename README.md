@@ -102,3 +102,8 @@ Added a report page with the supplied results, three-experiment comparison, evid
 - All paths are relative for GitHub Pages project hosting. Static demonstrations work without server functions; Netlify AI endpoints require separate configuration and may not run on GitHub Pages.
 - Login is a browser-local role simulation using fictional demonstration credentials; do not use real passwords. Review historical lab screenshots, reports and experiment archives for personal information before publishing publicly.
 - Serve locally using `python -m http.server 8000` from the site folder.
+
+## Version 25.16 — Lab 6
+- Adds a Lab 6 report, observed test results, evidence gallery and PDF.
+- Adds links in the site navigation, home page, lab series and final-project directory.
+- Existing live camouflage demo is linked at https://jovenscowboy04.github.io/jovens-cybersecurity-portfolio/camouflage.html; the original binary image and its demo page were uploaded separately and are not included in this archive. Preserve them on GitHub.

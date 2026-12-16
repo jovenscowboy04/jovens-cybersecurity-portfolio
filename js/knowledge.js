@@ -204,6 +204,7 @@ const PORTFOLIO_KNOWLEDGE = {
       title: "Lab 1 - Identity & Security",
       description: "A Windows TCP/IP networking lab using ipconfig, ping, tracert, and ARP to examine IP configuration, routing, connectivity, DHCP, and address resolution."
     },
+    lab6Steganography: { url: "lab6-steganography-easter-eggs.html", title: "Lab 6 - Steganography and Easter Eggs", description: "Harmless hidden message, website transfer, antivirus observations, extraction, Word commands and Edge Surf." },
     lab5PasswordCracking: {
       url: "lab5-password-cracking.html", title: "Lab 5 - Password Cracking",
       description: "Reported results from three authorized synthetic password-security experiments and defensive lessons."
@@ -406,6 +407,12 @@ function findPortfolioAnswer(rawQuery) {
     };
   }
 
+  if (/\b(go to|take me to|navigate to|open|show me|visit|switch to)\b.*(lab 6|steganography|easter eggs)/i.test(query) || query === "lab 6") {
+    return { answer: "Opening Lab 6: Steganography and Easter Eggs.", action: "navigate", actionData: { url: "lab6-steganography-easter-eggs.html", pageName: "Lab 6: Steganography and Easter Eggs" }, category: "navigation" };
+  }
+  if (/\b(lab 6|steganography lab|easter eggs)\b/i.test(query)) {
+    return { answer: "Lab 6 embedded a harmless test message, transferred the image through GitHub Pages and recovered the matching text. Defender reported zero threats in one file; no email warning was reported. Four Word commands and Edge Surf were also demonstrated.", category: "lab6" };
+  }
   if (/\b(go to|take me to|navigate to|open|show me|visit|switch to)\b.*(lab 5|password cracking)/i.test(query) || query === "lab 5") {
     return { answer: "Opening Lab 5: Password Cracking.", action: "navigate", actionData: { url: "lab5-password-cracking.html", pageName: "Lab 5: Password Cracking" }, category: "navigation" };
   }
