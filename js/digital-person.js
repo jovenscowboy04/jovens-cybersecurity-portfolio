@@ -26,10 +26,8 @@
 
   if (!fileInput || !preview || !avatar || !generateBtn || !stage) return;
 
-  const GEMINI_MODEL = 'gemini-2.5-flash';
-  const GEMINI_KEY_STORAGE = 'cyberbot_gemini_api_key';
   let uploadedDataUrl = null;
-  let voiceEnabled = true;
+  let voiceEnabled = false;
   let isListening = false;
   let recognition = null;
   let handsFreeMode = false;
@@ -43,7 +41,7 @@
     idle: ['IDLE', 'Ready when you are. Start a voice conversation or type a message.'],
     listening: ['LISTENING', 'I’m listening. Ask your question naturally.'],
     thinking: ['THINKING', 'Working on your question…'],
-    speaking: ['SPEAKING', 'Jovens AI is answering with the British voice.']
+    speaking: ['SPEAKING', 'Jovens AI is answering with the available English voice (British preferred).']
   };
 
   function setState(next) {
@@ -261,156 +259,25 @@
     }
   });
 
-  function buildPrompt(style) {
-    const styleText = {
-      cyber: 'a polished futuristic cyber-technology digital person portrait, cinematic blue and cyan interface lighting, professional and friendly, realistic face preserved',
-      professional: 'a polished professional technology portfolio digital person portrait, clean studio lighting, subtle futuristic background, realistic face preserved',
-      gotham: 'a dark cinematic Gotham-inspired technology digital person portrait, sophisticated navy and cyan lighting, subtle cyber operations atmosphere, realistic face preserved'
-    }[style] || 'a polished futuristic technology digital person portrait';
-    return `Transform this uploaded portrait into ${styleText}. Keep the same person recognizable and preserve facial identity, skin tone, hairstyle, and general expression. Head-and-shoulders composition, centered, suitable for an interactive AI avatar on a college technology portfolio. No text, logos, masks, or copyrighted characters.`;
-  }
-
   generateBtn.addEventListener('click', async () => {
-    if (!uploadedDataUrl) {
-      setStatus('Upload a photo first.', 'error');
-      fileInput.click();
-      return;
-    }
-    generateBtn.disabled = true;
-    generateBtn.textContent = 'Generating…';
-    setStatus('Creating the digital person…', 'working');
-    try {
-      const aiInput = await compressForAi(uploadedDataUrl);
-      const response = await fetch('/.netlify/functions/generate-avatar', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ image: aiInput, prompt: buildPrompt(styleSelect.value) })
-      });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok || !data.image) throw new Error(data.message || data.error || 'AI generator unavailable');
-      avatar.src = data.image;
-      syncAvatarLayers(data.image);
-      modeLabel.textContent = 'READY • AI GENERATED';
-      setStatus('AI digital person generated successfully.', 'success');
-      document.querySelectorAll('.digital-process span')[1]?.classList.add('complete');
-    } catch (err) {
-      const localPreview = await createLocalPreview(uploadedDataUrl);
-      avatar.src = localPreview;
-      syncAvatarLayers(localPreview);
-      modeLabel.textContent = 'READY • LOCAL PREVIEW';
-      setStatus('AI generation is not configured on this deployment, so a clearly labeled local avatar preview was created.', 'warning');
-      document.querySelectorAll('.digital-process span')[1]?.classList.add('complete');
-    } finally {
-      generateBtn.disabled = false;
-      generateBtn.textContent = '✨ Generate Digital Person';
-    }
+    if (!uploadedDataUrl) {setStatus('Choose a photo first.', 'error');fileInput.click();return;}
+    generateBtn.disabled=true;
+    try {const localPreview=await createLocalPreview(uploadedDataUrl);avatar.src=localPreview;syncAvatarLayers(localPreview);modeLabel.textContent='READY • LOCAL PREVIEW';setStatus('Local styled avatar created. The image stays in this browser; no AI image generator is connected.', 'success');document.querySelectorAll('.digital-process span')[1]?.classList.add('complete');}
+    catch {setStatus('Could not create the preview. Try another photo.', 'error');}
+    finally {generateBtn.disabled=false;}
   });
-
-  function getGeminiKey() {
-    try { return localStorage.getItem(GEMINI_KEY_STORAGE) || ''; } catch (_) { return ''; }
+  function updateConnectionPill(){if(connectionPill)connectionPill.textContent='LOCAL KNOWLEDGE';}
+  let pendingNavigation=null, answerLink=null;
+  async function answerQuestion(question){
+    const A=window.JovensAssistant;
+    const r=await A.execute(A.interpret(question));
+    pendingNavigation=r.action?.type==='navigate'?r.action.url:null;
+    answerLink=r.url;
+    return r.text;
   }
-
-  function updateConnectionPill() {
-    const hasKey = !!getGeminiKey();
-    if (connectionPill) {
-      connectionPill.innerHTML = `<span></span>${hasKey ? 'AI CONNECTED' : 'LOCAL AI'}`;
-      connectionPill.classList.toggle('connected', hasKey);
-    }
-    if (liveStatus) {
-      const small = liveStatus.querySelector('small');
-      if (small) small.textContent = hasKey ? 'Generative AI + voice available' : 'Voice + local knowledge available';
-    }
-  }
-
-  async function askGemini(question) {
-    const apiKey = getGeminiKey();
-    if (!apiKey) return null;
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(apiKey)}`;
-    const recent = conversationMemory.slice(-8);
-    const contents = recent.map(turn => ({ role: turn.role, parts: [{ text: turn.text }] }));
-    contents.push({ role: 'user', parts: [{ text: question }] });
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        systemInstruction: { parts: [{ text: 'You are Jovens AI, the digital person on Jovens Vilbrun\'s technology portfolio. Be concise, friendly, natural, and accurate. Use portfolio information when available. You can explain Jovens\' projects, coursework, technology, cybersecurity work, and career goals. Do not claim to have performed actions you did not perform.' }] },
-        contents,
-        generationConfig: { temperature: 0.55, maxOutputTokens: 500 }
-      })
-    });
-    if (!response.ok) return null;
-    const data = await response.json();
-    return data.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('') || null;
-  }
-
-  function cleanAnswer(text) {
-    return String(text || '')
-      .replace(/\*\*/g, '')
-      .replace(/\[[^\]]+\]\([^\)]+\)/g, match => match.replace(/\[|\]\([^\)]+\)/g, ''))
-      .replace(/^[-•]\s*/gm, '• ')
-      .trim();
-  }
-
-  function handleSiteCommand(question) {
-    const q = question.toLowerCase().trim();
-    const themeMap = { purple: 'purple', violet: 'purple', green: 'matrix', matrix: 'matrix', red: 'red-alert', ice: 'ice', blue: 'ice', gold: 'gold', gotham: 'gotham', default: 'gotham' };
-    if (/change|switch|make|use/.test(q) && /theme|color|site|website/.test(q)) {
-      for (const [word, theme] of Object.entries(themeMap)) {
-        if (q.includes(word) && typeof window.applyTheme === 'function') {
-          window.applyTheme(theme);
-          return `Done. I changed the website theme to ${word}.`;
-        }
-      }
-    }
-
-    const routes = [
-      [/\bhome\b/, 'index.html', 'Home'],
-      [/about( me)?/, 'about.html', 'About Me'],
-      [/technology/, 'technology.html', 'Technology'],
-      [/cybersecurity/, 'cybersecurity.html', 'Cybersecurity'],
-      [/threat model/, 'threat-model.html', 'Threat Model'],
-      [/secure architecture|architecture/, 'secure-architecture.html', 'Secure Architecture'],
-      [/lab 1|identity and security|identity security|ipconfig|traceroute|arp lab/, 'lab1-identity-security.html', 'Lab 1: Identity & Security'],
-      [/sql injection|sql lab/, 'sql-injection-lab.html', 'SQL Injection Lab'],
-      [/phishing( ml| machine learning)?/, 'phishing-ml-project.html', 'Phishing ML Project'],
-      [/digital person|jovens ai/, 'digital-person.html', 'AI Digital Person'],
-      [/login|sign in/, 'login.html', 'Login'],
-      [/account/, 'account.html', 'Account']
-    ];
-    if (/open|go to|take me|show me|navigate/.test(q)) {
-      for (const [pattern, url, name] of routes) {
-        if (pattern.test(q)) {
-          window.setTimeout(() => { window.location.href = url; }, 700);
-          return `Opening the ${name} page for you.`;
-        }
-      }
-      if (/projects?|lava leap|budget buddy|travel/.test(q)) {
-        window.setTimeout(() => { window.location.href = 'index.html#featured-projects'; }, 700);
-        return 'Opening the Featured Projects section for you.';
-      }
-    }
-    return null;
-  }
-
-  async function answerQuestion(question) {
-    const commandAnswer = handleSiteCommand(question);
-    if (commandAnswer) return commandAnswer;
-
-    let answer = null;
-    if (typeof window.findPortfolioAnswer === 'function') {
-      const local = window.findPortfolioAnswer(question);
-      if (local && local.answer && local.category !== 'fallback') answer = local.answer;
-    }
-    if (!answer) answer = await askGemini(question);
-    if (!answer && typeof window.findPortfolioAnswer === 'function') {
-      const fallback = window.findPortfolioAnswer(question);
-      answer = fallback?.answer || null;
-    }
-    return cleanAnswer(answer || 'I do not have an answer for that yet. Try asking about Jovens, his projects, technology, cybersecurity, or the pages on this portfolio.');
-  }
-
   async function submitQuestion(question, fromVoice) {
-    const cleaned = (question || '').trim();
+    const cleaned = (question || '').trim().slice(0,1000);
+    if(/(?:password|api\s*key|card number)\s*[:=]/i.test(cleaned)){addMessage('bot','Please do not enter secrets.');questionInput.value='';return;}
     if (!cleaned) return;
     addMessage('user', cleaned);
     conversationMemory.push({ role: 'user', text: cleaned });
@@ -422,6 +289,8 @@
     const answer = await answerQuestion(cleaned);
     if (thinkingRow) thinkingRow.hidden = true;
     addMessage('bot', answer);
+    if(answerLink && window.JovensAssistant.safeLink(answerLink)){const link=document.createElement('a');link.href=answerLink;link.textContent='View related coursework ↗';link.className='jovens-source';conversation.lastElementChild.append(link);}
+    if(pendingNavigation){const dest=pendingNavigation;pendingNavigation=null;window.JovensAssistant.navigate(dest);return;}
     conversationMemory.push({ role: 'model', text: answer });
     document.querySelectorAll('.digital-process span')[4]?.classList.add('complete');
     listeningStatus.textContent = 'Answer received';
@@ -445,7 +314,7 @@
   const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (Recognition) {
     recognition = new Recognition();
-    recognition.lang = 'en-US';
+    recognition.lang = 'en-GB';
     recognition.interimResults = true;
     recognition.continuous = false;
 
@@ -471,7 +340,7 @@
     recognition.onend = () => {
       isListening = false;
       talkBtn.classList.remove('listening');
-      const finalVoice = (questionInput.dataset.finalVoice || questionInput.value || '').trim();
+      const finalVoice = (questionInput.dataset.finalVoice || '').trim();
       delete questionInput.dataset.finalVoice;
       if ((handsFreeMode || oneShotSpeech) && finalVoice) {
         oneShotSpeech = false;
@@ -511,7 +380,7 @@
 
   function startRecognition(handsFree) {
     if (!recognition || isListening || isSpeaking) return;
-    if (handsFree) handsFreeMode = true;
+    if (handsFree) {handsFreeMode = true;voiceEnabled = true;speechToggle.classList.add('active');speechToggle.textContent='🔊 Spoken Replies On';}
     try { recognition.start(); } catch (_) {}
     updateVoiceButtons();
   }
@@ -519,8 +388,9 @@
   function stopRecognition() {
     handsFreeMode = false;
     oneShotSpeech = false;
+    delete questionInput.dataset.finalVoice;
     if (recognition && isListening) {
-      try { recognition.stop(); } catch (_) {}
+      try { recognition.abort(); } catch (_) {}
     }
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     isSpeaking = false;
@@ -536,7 +406,7 @@
       voiceConversationBtn.textContent = handsFreeMode ? '🎙 Voice Conversation Active' : '🎙 Start Voice Conversation';
       voiceConversationBtn.disabled = !Recognition;
     }
-    if (stopVoiceBtn) stopVoiceBtn.disabled = !handsFreeMode && !isListening && !isSpeaking;
+    if (stopVoiceBtn) stopVoiceBtn.disabled = false;
   }
 
   talkBtn.addEventListener('click', () => {
@@ -559,7 +429,7 @@
   speechToggle.addEventListener('click', () => {
     voiceEnabled = !voiceEnabled;
     speechToggle.classList.toggle('active', voiceEnabled);
-    speechToggle.textContent = voiceEnabled ? '🔊 British Voice On' : '🔇 Voice Off';
+    speechToggle.textContent = voiceEnabled ? '🔊 Spoken Replies On' : '🔇 Voice Off';
     if (!voiceEnabled && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       isSpeaking = false;
@@ -571,6 +441,7 @@
   clearBtn.addEventListener('click', () => {
     conversation.innerHTML = '<div class="digital-message bot"><span class="digital-message-avatar"><img src="' + avatar.src + '" alt=""></span><div><b>Jovens AI</b><p>Conversation cleared. Ask me another question whenever you are ready.</p></div></div>';
     conversationMemory.length = 0;
+    window.JovensAssistant.resetContext();
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     stopMouthMotion();
     setState('idle');

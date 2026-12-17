@@ -93,11 +93,11 @@
 
         <div class="digital-primary-actions">
           <button type="button" id="digital-voice-conversation" class="digital-voice-conversation-btn">🎙 Start Voice Conversation</button>
-          <button type="button" id="digital-stop-voice" class="digital-stop-voice-btn" disabled>■ Stop</button>
+          <button type="button" id="digital-stop-voice" class="digital-stop-voice-btn">■ Stop</button>
         </div>
 
         <div class="digital-mini-controls">
-          <button type="button" id="digital-speech-toggle" class="digital-control-btn active">🔊 British Voice On</button>
+          <button type="button" id="digital-speech-toggle" class="digital-control-btn">🔇 Voice Off</button>
           <button type="button" id="digital-clear-chat" class="digital-control-btn">Clear Chat</button>
         </div>
       </div>
@@ -105,14 +105,14 @@
       <div class="digital-chat-console">
         <div class="digital-chat-header">
           <div><span class="digital-eyebrow">LIVE CONVERSATION</span><h2>Talk with Jovens AI</h2></div>
-          <div class="digital-connection-pill" id="digital-connection-pill"><span></span>LOCAL AI</div>
+          <div class="digital-connection-pill" id="digital-connection-pill"><span></span>LOCAL KNOWLEDGE</div>
         </div>
 
         <div class="digital-quick-prompts" aria-label="Quick questions">
           <button type="button" data-prompt="Tell me about Jovens">About Jovens</button>
           <button type="button" data-prompt="What are Jovens' featured projects?">Projects</button>
           <button type="button" data-prompt="Tell me about the phishing machine learning project">Phishing ML</button>
-          <button type="button" data-prompt="What are Jovens' career goals?">Career Goals</button>
+          <button type="button" data-prompt="Explain Assignment 9">Assignment 9</button>
         </div>
 
         <div class="digital-conversation digital-conversation-pro" id="digital-conversation" aria-live="polite">
@@ -157,15 +157,15 @@
           <div class="digital-section-heading"><span class="digital-step-number">02</span><div><p class="digital-eyebrow">GENERATE</p><h2>Create the avatar</h2></div></div>
           <label class="digital-style-label" for="digital-style">Avatar style</label>
           <select id="digital-style" class="digital-style-select"><option value="cyber">Cyber / futuristic</option><option value="professional">Professional technology portrait</option><option value="gotham">Dark Gotham-tech portrait</option></select>
-          <button type="button" id="generate-digital-person" class="btn-gotham-primary digital-generate-btn">✨ Generate Digital Person</button>
+          <button type="button" id="generate-digital-person" class="btn-gotham-primary digital-generate-btn">✨ Create Local Avatar</button>
           <p id="digital-generation-status" class="digital-status" role="status" aria-live="polite">Upload a photo to create a new avatar, or use Jovens AI above right now.</p>
-          <div class="digital-ai-note"><strong>AI generation status:</strong> The secure Netlify function can generate an AI avatar when configured. If unavailable, the page clearly uses a local preview instead of pretending AI generation occurred.</div>
+          <div class="digital-ai-note"><strong>AI generation status:</strong> The optional portrait is processed locally in your browser. This is a styled preview, not generative AI. The assistant uses local coursework retrieval and approved website commands; answers may be incomplete. Browser voice recognition may use an online speech service.</div>
         </div>
       </div>
     </section>
 
     <section class="container digital-requirements-card digital-requirements-card-pro">
-      <div><p class="digital-eyebrow">ASSIGNMENT PROCESS</p><h2>All required interactions are demonstrated</h2></div>
+      <div><p class="digital-eyebrow">ASSIGNMENT PROCESS</p><h2>Available demonstration interactions</h2></div>
       <div class="digital-requirement-grid"><div><b>✓</b><span>Upload a photo</span></div><div><b>✓</b><span>Generate a digital person/avatar</span></div><div><b>✓</b><span>Display the digital person</span></div><div><b>✓</b><span>Talk using speech-to-text</span></div><div><b>✓</b><span>Ask questions</span></div><div><b>✓</b><span>Receive text + spoken answers</span></div></div>
     </section>
   </main>
@@ -177,6 +177,6 @@
   <script src="js/main.js"></script>
   <script src="js/themes.js"></script>
   <script src="js/knowledge.js"></script>
-  <script src="js/digital-person.js"></script>
+  <script src="js/music-center.js"></script><script src="js/assistant-course-data.js"></script><script src="js/assistant-engine.js"></script><script src="js/digital-person.js"></script>
 </body>
 </html>

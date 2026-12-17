@@ -202,19 +202,13 @@
 </div>
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-bottom"><p>© <span id="current-year">2026</span> Jovens Vilbrun. All rights reserved.</p><p style="font-family:var(--font-mono);font-size:.8rem;color:var(--accent-cyan);">Assignment 8 • Intrusion Detection • Jovens AI</p></div></div></footer>
-<button aria-expanded="false" aria-label="Open AI Assistant" class="chatbot-launcher-btn" id="chatbot-launcher"><span class="launcher-pulse-dot"></span><span>Ask Jovens AI</span></button>
-<div aria-labelledby="chatbot-title" aria-modal="true" class="chatbot-window" id="chatbot-window" role="dialog">
-<div class="chatbot-header"><div class="chatbot-header-info"><div aria-hidden="true" class="jovens-ai-avatar header-avatar"><img alt="" src="images/profile-avatar.png"/></div><div><div class="chatbot-header-title" id="chatbot-title">Jovens AI</div><div class="chatbot-status"><span id="chatbot-status-dot" style="display:inline-block;width:7px;height:7px;background:#10b981;border-radius:50%;"></span><span id="chatbot-status-text">Local Knowledge Mode</span></div></div></div><div class="chatbot-header-actions"><span class="mode-badge local-active" id="chatbot-mode-badge">Offline</span><button aria-label="Settings" class="chatbot-settings-btn" id="chatbot-settings-toggle" title="AI Model &amp; Key Settings">⚙️</button><button aria-label="Close Chatbot" class="chatbot-close-btn" id="chatbot-close">×</button></div></div>
-<div class="chatbot-settings-panel" id="chatbot-settings-panel"><div class="settings-panel-title"><span>⚡ Connect Google Gemini AI</span></div><p class="settings-panel-desc">Optional generative AI mode. Your local Assignment 8 demo works without an API key.</p><div class="settings-input-group"><input autocomplete="off" class="settings-input" id="settings-api-key" placeholder="Paste Gemini API Key" type="password"/><button class="settings-btn-save" id="settings-save-key">Save</button><button class="settings-btn-clear" id="settings-clear-key">Clear</button></div></div>
-<div aria-label="Jovens AI digital avatar" class="jovens-ai-portrait-stage"><div class="jovens-ai-avatar portrait-avatar"><img alt="Jovens AI avatar based on Jovens" src="images/profile-avatar.png"/></div><div class="jovens-ai-portrait-copy"><strong>Jovens AI</strong><span>Assignment 8 security assistant</span><small>Use text or voice to control approved website functions and ask security questions.</small></div></div>
-<div class="chatbot-messages" id="chatbot-messages"></div><div class="chatbot-chips" id="chatbot-chips"></div>
-<div class="chatbot-input-bar"><input autocomplete="off" id="chatbot-input" placeholder="Say a website command or ask a security question..." type="text"/><button aria-label="Speech to text" class="chatbot-mic-btn" id="chatbot-mic-btn" title="Click to speak" type="button">🎤</button><button aria-label="Toggle text to speech" class="chatbot-mic-btn" id="chatbot-tts-btn" title="Toggle spoken replies" type="button">🔊</button><button aria-label="Send Message" class="chatbot-send-btn" id="chatbot-send">➤</button></div>
-</div>
+
+
 <script src="js/themes.js"></script>
 <script src="js/knowledge.js"></script>
 <script src="js/main.js"></script>
 <script src="js/assignment8.js"></script>
 <script src="js/music-center.js"></script>
-<script src="js/chatbot.js"></script>
+<script src="js/assistant-course-data.js"></script><script src="js/assistant-engine.js"></script><script src="js/chatbot.js"></script>
 </body>
 </html>

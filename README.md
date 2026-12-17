@@ -1,78 +1,24 @@
-# Jovens' Personal IT & Cybersecurity Website + CyberBot AI
+# Jovens Cybersecurity Portfolio — v25.17
 
-A modern, responsive, 4-page personal portfolio and interactive AI assistant built for an introductory Information Technology and Cybersecurity course at Kean University.
+Static HTML, CSS and JavaScript portfolio for Kean University coursework, research and security demonstrations.
 
-## Project Structure
+## Run and deploy
 
-```
-cybersecurity-portfolio/
-├── index.html           # Page 1 — Home: Bio, key interests, interesting fact, CyberBot spotlight
-├── about.html           # Page 2 — About Me: Education, skills matrix, hobbies, and privacy callout
-├── technology.html      # Page 3 — My Technology Interests: Tools, packet analysis, career goals
-├── cybersecurity.html   # Page 4 — My Cybersecurity Awareness: CIA Triad, password manager & MFA, IDS/IPS
-├── css/
-│   └── styles.css       # Dark cybersecurity theme, responsive layout, and chat widget styling
-├── js/
-│   ├── main.js          # Mobile navigation drawer toggle & dynamic copyright year
-│   └── chatbot.js       # CyberBot engine (Google Gemini API + local offline knowledge base)
-└── README.md            # This documentation file
-```
+Open `index.html` via a local static server (`python -m http.server 8000`), or deploy the repository to GitHub Pages. No build command, account or AI API key is needed for the local assistant. For a deployed project, all assistant script and content paths are relative.
 
-## How to View the Website
+## Jovens AI (v25.17)
 
-You can view the website in any browser without needing to install any server or build tools:
-1. Open Windows File Explorer and navigate to:
-   `C:\Users\Joven\.gemini\antigravity\scratch\cybersecurity-portfolio\`
-2. Double-click **`index.html`** to open the site in Google Chrome, Edge, or Firefox.
-3. Use the navigation links at the top or buttons on each page to browse through all 4 pages.
+Open the **Ask Jovens AI** launcher on the coursework pages or use `digital-person.html`. Assignment 9 now includes an interactive demonstration panel. The two interfaces share the same local retrieval engine and approved website action handlers. The assistant answers from the portfolio and a curated cybersecurity knowledge base, remembers the current topic across navigation in the same tab, and links to relevant pages. Full conversation text is not persisted across navigation.
 
-## 🤖 Using CyberBot AI (Two Modes)
+Try `Explain Assignment 10`, `Which model performed best?`, `Open Assignment 11`, `Change background to blue`, `Make the text larger`, `Play music`, `Pause music`, `Play cybersecurity training video`, and `Restore original appearance`.
 
-CyberBot is accessible via the homepage spotlight section or the **`💬 Ask CyberBot`** button in the bottom right of every page:
+The core assistant is a rule-based intent and retrieval system, not a connected LLM. No Gemini API keys are requested or retained; obsolete key storage is removed on assistant pages. Local-folder editing is removed. The existing Netlify avatar function is retained as a historical optional backend file but the digital-person page uses local previews only. Voice recognition and speech synthesis depend on browser/device support and permission; recognition may use a browser vendor's online service. The digital-person portrait is processed only after the visitor chooses an image, and is kept in browser memory. Do not enter private data. Responses can be incomplete or incorrect.
 
-1. **Local Knowledge Mode (Default, No Setup Required)**:
-   - Works immediately offline.
-   - Answers questions about Jovens (Kean University, Senior, PC building, Manchester United, Miami Heat, lifting/gym, favorite RPG & multiplayer games, drawing/painting), CIA Triad, and security habits.
+Only the assignment and lab topics present in the archive can be confirmed. Exact numbering of Assignments 1, 4, 9.1 and 9.2 is not established by the saved files. The Assignment 9 research page and supplied AI-assistant rubric are both represented. Earlier experimental scores are distinguished from final external validation.
 
-2. **Google Gemini Live AI Mode (Full Generative Intelligence)**:
-   - Gives CyberBot the exact same reasoning, coding, and conversational power as Google Gemini / Antigravity.
-   - Click the **⚙️ Settings icon** at the top of the chat window.
-   - Paste a free Gemini API key from [Google AI Studio](https://aistudio.google.com/app/apikey) and click **Save**.
-   - Your key is saved strictly in your browser's private `localStorage` and never shared.
-   - CyberBot can now generate code in Python/C/JS, explain complex cybersecurity vulnerabilities, write essays, and answer any open-ended question with multi-turn memory!
+The assistant is intentionally not loaded on login/account pages; real credentials are not needed for this site. The existing login demonstration is not production authentication.
 
-## Privacy Compliance
-
-In adherence with the assignment's cybersecurity privacy requirements:
-- No sensitive Personally Identifiable Information (home address, phone number, passwords, student ID, SSN, banking info) is published on this site.
-- The **About Me** page features a dedicated cybersecurity alert highlighting: *"Think carefully before sharing personal information online"* and explaining how Open Source Intelligence (OSINT) risks can be mitigated.
-
-## Assignment Part 3 — AI Digital Person
-
-The site now includes `digital-person.html` with the required class workflow:
-
-**Upload Photo → Generate Digital Person → Talk to Digital Person → Ask Questions → Receive Answers**
-
-### What works immediately
-- Upload and preview a JPG/PNG/WEBP photo.
-- Generate a local digital-avatar preview if the external AI endpoint is unavailable.
-- Display the digital person on the page.
-- Ask questions by typing.
-- Use browser speech-to-text in supported browsers (Chrome/Edge work best).
-- Receive text answers from the portfolio knowledge base (and Gemini when the existing Gemini key is connected).
-- Hear answers with browser text-to-speech and a British-English voice when available.
-- The avatar visibly animates while speaking.
-
-### Enabling true AI image generation
-A secure Netlify Function is included at `netlify/functions/generate-avatar.mjs`. It calls the OpenAI Images edit endpoint using an environment variable, so the API key is never exposed in browser JavaScript.
-
-1. Deploy this project through a Netlify workflow that deploys Functions (Git-based deploy or Netlify CLI is recommended for Functions).
-2. In Netlify, add an environment variable named `OPENAI_API_KEY`.
-3. Redeploy the site.
-4. Open `digital-person.html`, upload a photo, and press **Generate Digital Person**.
-
-If the function is not configured, the page clearly switches to **LOCAL PREVIEW** rather than pretending an AI generation occurred.
-
+For test results and manual checks, see `JOVENS_AI_TEST_REPORT.md`. Run `node tests/assistant-engine.test.cjs` to repeat the simulated-browser unit tests.
 
 ## Assignment 5 – SQL Injection Lab
 - `sql-injection-lab.html` compares vulnerable and secure SQL handling in a controlled simulation.
