@@ -1,854 +1,772 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Personal portfolio of Jovens Vilbrun — Senior at Kean University studying Information Technology with a concentration in Cybersecurity.">
-  <title>Jovens Vilbrun | IT & Cybersecurity Portfolio</title>
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/themes.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Personal portfolio of Jovens Vilbrun — Senior at Kean University studying Information Technology with a concentration in Cybersecurity." name="description"/>
+<title>Jovens Vilbrun | IT &amp; Cybersecurity Portfolio</title>
+<link href="css/styles.css" rel="stylesheet"/>
+<link href="css/themes.css" rel="stylesheet"/>
 </head>
 <body>
-
-  <!-- Site Navigation Header -->
-  <header class="site-header">
-    <div class="container nav-wrapper">
-      <a href="index.html" class="site-logo">
-        <span class="shield-icon">🛡️</span>
-        <span>Jovens<span class="tag">SEC-IT</span></span>
-      </a>
-      <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+<!-- Site Navigation Header -->
+<header class="site-header">
+<div class="container nav-wrapper">
+<a class="site-logo" href="index.html">
+<span class="shield-icon">🛡️</span>
+<span>Jovens<span class="tag">SEC-IT</span></span>
+</a>
+<button aria-expanded="false" aria-label="Toggle navigation menu" class="nav-toggle">
         ☰
       </button>
-      <nav>
-        <ul class="nav-links">
-          <li><a href="login.html" class="nav-login-link">Login</a></li>
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="about.html">About Me</a></li>
-          <li><a href="technology.html">Technology</a></li>
-          <li><a href="cybersecurity.html">Cybersecurity</a></li>
-          <li><a href="digital-person.html">AI Digital Person</a></li>
-          <li><a href="threat-model.html">Threat Model</a></li>
-          <li><a href="secure-architecture.html">Secure Architecture</a></li>
-          <li><a href="phishing-ml-project.html">Phishing ML</a></li>
-        <li><a href="assignment6.html">Cross-Site Scripting (XSS) Security</a></li>
-        <li><a href="assignment7.html">DoS/DDoS &amp; Availability</a></li>
-        <li><a href="assignment8.html">Intrusion Detection &amp; AI Control</a></li>
-<li><a href="assignment9.html">Assignment 9 Research</a></li><li><a href="assignment10.html">Assignment 10 Evaluation</a></li><li><a href="assignment11.html">Assignment 11 Research Paper</a></li><li><a href="assignment12.html">Assignment 12 Final Project</a></li>
-        <li><a href="lab1-identity-security.html">Lab 1: Identity &amp; Security</a></li>
-        <li><a href="lab2-network-configuration.html">Lab 2: Network Configuration</a></li><li><a href="lab3-network-transport-applications.html">Lab 3: Network Transport &amp; Apps</a></li><li><a href="lab4-port-scanning-vulnerabilities.html">Lab 4: Port Scanning</a></li><li><a href="lab5-password-cracking.html">Lab 5: Password Cracking</a></li><li><a href="lab6-steganography-easter-eggs.html">Lab 6: Steganography &amp; Easter Eggs</a></li>
-        <li><a href="sql-injection-lab.html">SQL Injection Lab</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <!-- ====================================================
+<nav>
+<ul class="nav-links">
+<li><a class="nav-login-link" href="login.html">Login</a></li>
+<li><a class="active" href="index.html">Home</a></li>
+<li><a href="about.html">About Me</a></li>
+<li><a href="technology.html">Technology</a></li>
+<li><a href="cybersecurity.html">Cybersecurity</a></li>
+<li><a href="digital-person.html">AI Digital Person</a></li>
+<li><a href="threat-model.html">Assignment 2 – Threat Modeling</a></li>
+<li><a href="secure-architecture.html">Assignment 3 – Secure Web Architecture</a></li>
+<li><a href="phishing-ml-project.html">Assignment 5 – Kaggle Project</a></li>
+<li><a href="assignment6.html">Cross-Site Scripting (XSS) Security</a></li>
+<li><a href="assignment7.html">DoS/DDoS &amp; Availability</a></li>
+<li><a href="assignment8.html">Intrusion Detection &amp; AI Control</a></li>
+<li><a href="assignment9.html">Assignment 9 Research</a></li><li><a href="assignment10.html">Assignment 10 Evaluation</a></li><li><a href="assignment11.html">Assignment 11 Research Paper</a></li><li><a href="assignment12.html">Assignment 12 Final Project</a></li><li><a href="links.html">Links</a></li>
+<li><a href="lab1-identity-security.html">Lab 1: Identity &amp; Security</a></li>
+<li><a href="lab2-network-configuration.html">Lab 2: Network Configuration</a></li><li><a href="lab3-network-transport-applications.html">Lab 3: Network Transport &amp; Apps</a></li><li><a href="lab4-port-scanning-vulnerabilities.html">Lab 4: Port Scanning</a></li><li><a href="lab5-password-cracking.html">Lab 5: Password Cracking</a></li><li><a href="lab6-steganography-easter-eggs.html">Lab 6: Steganography &amp; Easter Eggs</a></li>
+<li><a href="sql-injection-lab.html">Assignment 5 – SQL Injection Lab</a></li>
+<li><a href="links.html#course-assignments">Assignments 1–5</a></li></ul>
+</nav>
+</div>
+</header>
+<!-- ====================================================
        FULL-PAGE GOTHAM / BATMAN ATMOSPHERE BACKDROP
        Fixed across full viewport & page scroll
        ==================================================== -->
-  <div class="gotham-fullpage-backdrop" aria-hidden="true">
-    <!-- Ambient Canvas (Subtle drifting mist & rain particles) -->
-    <canvas id="gotham-ambient-canvas"></canvas>
-
-    <!-- Faint Full Moon with Atmosphere Glow -->
-    <div class="gotham-moon"></div>
-
-    <!-- Subtle Bat-Signal Searchlight Beam in Cloud Layer -->
-    <div class="gotham-batsignal">
-      <div class="batsignal-cone"></div>
-      <div class="batsignal-target">
-        <svg class="batsignal-bat-svg" viewBox="0 0 100 50">
-          <path d="M50,16 C53,10 56,8 58,14 C63,12 72,14 80,22 C78,25 72,26 68,26 C75,32 72,42 63,40 C58,34 54,34 50,38 C46,34 42,34 37,40 C28,42 25,32 32,26 C28,26 22,25 20,22 C28,14 37,12 42,14 C44,8 47,10 50,16 Z"/>
-        </svg>
-      </div>
-    </div>
-
-    <!-- Atmospheric Low Fog Layers -->
-    <div class="gotham-fog-fixed"></div>
-
-    <!-- Gotham City Skyline Silhouette along bottom horizon -->
-    <div class="gotham-skyline-fixed">
-      <svg class="gotham-skyline-svg" viewBox="0 0 1440 130" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="skylineGradFixed" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0f192b"/>
-            <stop offset="100%" stop-color="#040810"/>
-          </linearGradient>
-        </defs>
-        <path d="M0,130 L0,85 L35,85 L35,70 L48,70 L48,45 L52,45 L52,70 L65,70 L65,95 L110,95 L110,60 L140,60 L140,40 L143,20 L145,20 L148,40 L160,40 L160,80 L200,80 L200,55 L245,55 L245,90 L290,90 L290,65 L310,65 L310,35 L313,10 L315,10 L317,35 L335,35 L335,75 L380,75 L380,50 L420,50 L420,95 L470,95 L470,60 L505,60 L505,30 L508,15 L510,15 L512,30 L530,30 L530,85 L590,85 L590,65 L630,65 L630,45 L650,45 L650,80 L700,80 L700,55 L740,55 L740,25 L743,5 L745,5 L747,25 L765,25 L765,70 L820,70 L820,50 L860,50 L860,90 L910,90 L910,65 L950,65 L950,35 L953,18 L955,18 L957,35 L975,35 L975,80 L1030,80 L1030,55 L1070,55 L1070,95 L1120,95 L1120,60 L1155,60 L1155,30 L1158,12 L1160,12 L1162,30 L1180,30 L1180,75 L1240,75 L1240,50 L1280,50 L1280,85 L1330,85 L1330,65 L1365,65 L1365,40 L1368,22 L1370,22 L1372,40 L1390,40 L1390,85 L1440,85 L1440,130 Z" fill="url(#skylineGradFixed)"/>
-        <circle cx="144" cy="18" r="2" fill="#ef4444" opacity="0.8"/>
-        <circle cx="314" cy="8" r="2" fill="#ef4444" opacity="0.8"/>
-        <circle cx="509" cy="13" r="2" fill="#ef4444" opacity="0.8"/>
-        <circle cx="744" cy="3" r="2.5" fill="#ef4444" opacity="0.9"/>
-        <circle cx="954" cy="16" r="2" fill="#ef4444" opacity="0.8"/>
-        <circle cx="1159" cy="10" r="2" fill="#ef4444" opacity="0.8"/>
-        <circle cx="1369" cy="20" r="2" fill="#ef4444" opacity="0.8"/>
-      </svg>
-    </div>
-  </div>
-
-  <!-- Main Content -->
-  <main style="padding: 0;">
-
-    <!-- ====================================================
+<div aria-hidden="true" class="gotham-fullpage-backdrop">
+<!-- Ambient Canvas (Subtle drifting mist & rain particles) -->
+<canvas id="gotham-ambient-canvas"></canvas>
+<!-- Faint Full Moon with Atmosphere Glow -->
+<div class="gotham-moon"></div>
+<!-- Subtle Bat-Signal Searchlight Beam in Cloud Layer -->
+<div class="gotham-batsignal">
+<div class="batsignal-cone"></div>
+<div class="batsignal-target">
+<svg class="batsignal-bat-svg" viewbox="0 0 100 50">
+<path d="M50,16 C53,10 56,8 58,14 C63,12 72,14 80,22 C78,25 72,26 68,26 C75,32 72,42 63,40 C58,34 54,34 50,38 C46,34 42,34 37,40 C28,42 25,32 32,26 C28,26 22,25 20,22 C28,14 37,12 42,14 C44,8 47,10 50,16 Z"></path>
+</svg>
+</div>
+</div>
+<!-- Atmospheric Low Fog Layers -->
+<div class="gotham-fog-fixed"></div>
+<!-- Gotham City Skyline Silhouette along bottom horizon -->
+<div class="gotham-skyline-fixed">
+<svg class="gotham-skyline-svg" preserveaspectratio="none" viewbox="0 0 1440 130">
+<defs>
+<lineargradient id="skylineGradFixed" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0f192b"></stop>
+<stop offset="100%" stop-color="#040810"></stop>
+</lineargradient>
+</defs>
+<path d="M0,130 L0,85 L35,85 L35,70 L48,70 L48,45 L52,45 L52,70 L65,70 L65,95 L110,95 L110,60 L140,60 L140,40 L143,20 L145,20 L148,40 L160,40 L160,80 L200,80 L200,55 L245,55 L245,90 L290,90 L290,65 L310,65 L310,35 L313,10 L315,10 L317,35 L335,35 L335,75 L380,75 L380,50 L420,50 L420,95 L470,95 L470,60 L505,60 L505,30 L508,15 L510,15 L512,30 L530,30 L530,85 L590,85 L590,65 L630,65 L630,45 L650,45 L650,80 L700,80 L700,55 L740,55 L740,25 L743,5 L745,5 L747,25 L765,25 L765,70 L820,70 L820,50 L860,50 L860,90 L910,90 L910,65 L950,65 L950,35 L953,18 L955,18 L957,35 L975,35 L975,80 L1030,80 L1030,55 L1070,55 L1070,95 L1120,95 L1120,60 L1155,60 L1155,30 L1158,12 L1160,12 L1162,30 L1180,30 L1180,75 L1240,75 L1240,50 L1280,50 L1280,85 L1330,85 L1330,65 L1365,65 L1365,40 L1368,22 L1370,22 L1372,40 L1390,40 L1390,85 L1440,85 L1440,130 Z" fill="url(#skylineGradFixed)"></path>
+<circle cx="144" cy="18" fill="#ef4444" opacity="0.8" r="2"></circle>
+<circle cx="314" cy="8" fill="#ef4444" opacity="0.8" r="2"></circle>
+<circle cx="509" cy="13" fill="#ef4444" opacity="0.8" r="2"></circle>
+<circle cx="744" cy="3" fill="#ef4444" opacity="0.9" r="2.5"></circle>
+<circle cx="954" cy="16" fill="#ef4444" opacity="0.8" r="2"></circle>
+<circle cx="1159" cy="10" fill="#ef4444" opacity="0.8" r="2"></circle>
+<circle cx="1369" cy="20" fill="#ef4444" opacity="0.8" r="2"></circle>
+</svg>
+</div>
+</div>
+<!-- Main Content -->
+<main style="padding: 0;">
+<!-- ====================================================
          HERO SECTION: Gotham Atmosphere & Command Center
          ==================================================== -->
-    <section class="sec-hero">
-      <!-- Hero Main Content Grid -->
-      <div class="container hero-content-wrap">
-        <div class="hero-grid-redesign">
-          
-          <!-- LEFT SIDE: Profile, Intro, Typewriter & Stat Cards -->
-          <div class="hero-left">
-            
-            <!-- Profile Avatar & Badge Row -->
-            <div class="hero-profile-row">
-              <div class="hero-avatar-wrap">
-                <div class="hero-avatar-inner">
-                  <img src="images/profile-avatar.png" alt="Jovens cyber-themed profile portrait" class="hero-avatar-photo">
-                </div>
-                <span class="hero-avatar-status" title="Status: Online & Ready"></span>
-              </div>
-              <div class="hero-badge-col">
-                <span class="badge-gotham">
-                  <span>🛡️</span>
-                  <span>SENIOR IT &bull; CYBERSECURITY</span>
-                </span>
-                <span style="font-family: var(--font-mono); font-size: 0.8rem; color: #94a3b8;">Kean University &bull; Class of 2027</span>
-              </div>
-            </div>
-
-            <!-- Main Heading with Blue/Red Gradient Glow -->
-            <h1 class="hero-title">
+<section class="sec-hero">
+<!-- Hero Main Content Grid -->
+<div class="container hero-content-wrap">
+<div class="hero-grid-redesign">
+<!-- LEFT SIDE: Profile, Intro, Typewriter & Stat Cards -->
+<div class="hero-left">
+<!-- Profile Avatar & Badge Row -->
+<div class="hero-profile-row">
+<div class="hero-avatar-wrap">
+<div class="hero-avatar-inner">
+<img alt="Jovens cyber-themed profile portrait" class="hero-avatar-photo" src="images/profile-avatar.png"/>
+</div>
+<span class="hero-avatar-status" title="Status: Online &amp; Ready"></span>
+</div>
+<div class="hero-badge-col">
+<span class="badge-gotham">
+<span>🛡️</span>
+<span>SENIOR IT • CYBERSECURITY</span>
+</span>
+<span style="font-family: var(--font-mono); font-size: 0.8rem; color: #94a3b8;">Kean University • Class of 2027</span>
+</div>
+</div>
+<!-- Main Heading with Blue/Red Gradient Glow -->
+<h1 class="hero-title">
               Hi, I’m <span class="gotham-glow-text">Jovens</span>.
             </h1>
-
-            <!-- Dynamic Typewriter Subtitle -->
-            <div class="hero-typewriter">
-              <span>Focus:</span>
-              <span class="typewriter-role" id="typewriter-text">Cybersecurity Specialist</span><span class="blinking-cursor">|</span>
-            </div>
-
-            <!-- Short Professional Introduction -->
-            <p class="hero-lead-text">
+<!-- Dynamic Typewriter Subtitle -->
+<div class="hero-typewriter">
+<span>Focus:</span>
+<span class="typewriter-role" id="typewriter-text">Cybersecurity Specialist</span><span class="blinking-cursor">|</span>
+</div>
+<!-- Short Professional Introduction -->
+<p class="hero-lead-text">
               I’m a senior at <strong>Kean University</strong> studying Information Technology with a concentration in <strong>Cybersecurity</strong>. Passionate about computer systems, network defense, threat analysis, and building robust digital solutions that keep organizations safe from evolving cyber threats.
             </p>
-
-            <!-- CTA Action Buttons -->
-            <div class="hero-cta-btns">
-              <a href="about.html" class="btn-gotham-primary">
-                <span>Learn More About Me</span>
-                <span>&rarr;</span>
-              </a>
-              <a href="assignment12.html" class="btn-gotham-secondary"><span>Final Project &amp; Research</span><span>&rarr;</span></a>
-              <a href="#featured-projects" class="btn-gotham-secondary">
-                <span>View Projects</span>
-                <span>&darr;</span>
-              </a>
-            </div>
-
-            <!-- Redesigned Information Stat Cards -->
-            <div class="stat-cards-grid">
-              
-              <!-- Card 1: School -->
-              <div class="stat-card">
-                <div class="stat-icon-wrap">🏛️</div>
-                <div class="stat-content">
-                  <span class="stat-label">School</span>
-                  <span class="stat-value">Kean University</span>
-                </div>
-              </div>
-
-              <!-- Card 2: Year -->
-              <div class="stat-card">
-                <div class="stat-icon-wrap">🎓</div>
-                <div class="stat-content">
-                  <span class="stat-label">Year</span>
-                  <span class="stat-value">Senior</span>
-                </div>
-              </div>
-
-              <!-- Card 3: Major -->
-              <div class="stat-card">
-                <div class="stat-icon-wrap">💻</div>
-                <div class="stat-content">
-                  <span class="stat-label">Major</span>
-                  <span class="stat-value">Information Technology</span>
-                </div>
-              </div>
-
-              <!-- Card 4: Focus -->
-              <div class="stat-card">
-                <div class="stat-icon-wrap" style="color: var(--accent-crimson); border-color: rgba(255, 51, 102, 0.3); background: rgba(255, 51, 102, 0.1);">🔒</div>
-                <div class="stat-content">
-                  <span class="stat-label">Focus</span>
-                  <span class="stat-value" style="color: #38bdf8;">Cybersecurity</span>
-                </div>
-              </div>
-
-            </div>
-
-          </div>
-
-          <!-- RIGHT SIDE: Batcomputer / Cybersecurity Terminal -->
-          <div class="hero-right">
-            <div class="bat-terminal-container">
-              <!-- Dual-Tone Ambient Glow Aura -->
-              <div class="bat-terminal-aura" aria-hidden="true"></div>
-
-              <!-- Terminal Window Panel -->
-              <div class="bat-terminal">
-                <div class="bat-terminal-header">
-                  <div class="bat-terminal-controls">
-                    <span class="bat-dot red"></span>
-                    <span class="bat-dot yellow"></span>
-                    <span class="bat-dot green"></span>
-                  </div>
-                  <span class="bat-terminal-title">batcomputer_ops // sec-console v2.4</span>
-                  <div class="bat-terminal-status">
-                    <span class="bat-terminal-status-dot"></span>
-                    <span>ONLINE: SECURE</span>
-                  </div>
-                </div>
-
-                <div class="bat-terminal-body">
-                  <div class="term-prompt-line">
-                    <span class="term-prompt-prefix">jovens@gotham-sec:~$</span>
-                    <span class="term-typed-cmd" id="terminal-cmd">whoami</span>
-                    <span class="term-cursor">█</span>
-                  </div>
-                  <div class="term-output-block" id="terminal-output">
-                    <!-- Populated dynamically by main.js -->
-                    <div class="term-output-item"><span class="term-output-key">Name:</span><span class="term-output-val highlight">Jovens Vilbrun</span></div>
-                    <div class="term-output-item"><span class="term-output-key">School:</span><span class="term-output-val">Kean University</span></div>
-                    <div class="term-output-item"><span class="term-output-key">Major:</span><span class="term-output-val">Information Technology</span></div>
-                    <div class="term-output-item"><span class="term-output-key">Year:</span><span class="term-output-val highlight">Senior</span></div>
-                    <div class="term-output-item"><span class="term-output-key">Concentration:</span><span class="term-output-val crimson">Cybersecurity</span></div>
-                    <div class="term-output-item"><span class="term-output-key">Career Goal:</span><span class="term-output-val highlight">Cybersecurity Analyst / SOC Analyst</span></div>
-                  </div>
-                </div>
-
-                <div class="bat-terminal-footer">
-                  <div class="bat-chips-title">
-                    <span>COMMAND CONTROLS:</span>
-                    <span style="font-size: 0.68rem; color: #64748b;">(Click to Execute)</span>
-                  </div>
-                  <div class="bat-chips-list">
-                    <button class="bat-chip-btn active" data-cmd="whoami">whoami</button>
-                    <button class="bat-chip-btn" data-cmd="skills --list">skills --list</button>
-                    <button class="bat-chip-btn" data-cmd="projects --show">projects --show</button>
-                    <button class="bat-chip-btn" data-cmd="career_goal">career_goal</button>
-                    <button class="bat-chip-btn" data-cmd="security_focus --active">security_focus --active</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================
+<!-- CTA Action Buttons -->
+<div class="hero-cta-btns">
+<a class="btn-gotham-primary" href="about.html">
+<span>Learn More About Me</span>
+<span>→</span>
+</a>
+<a class="btn-gotham-secondary" href="assignment12.html"><span>Final Project &amp; Research</span><span>→</span></a>
+<a class="btn-gotham-secondary" href="#featured-projects">
+<span>View Projects</span>
+<span>↓</span>
+</a>
+</div>
+<!-- Redesigned Information Stat Cards -->
+<div class="stat-cards-grid">
+<!-- Card 1: School -->
+<div class="stat-card">
+<div class="stat-icon-wrap">🏛️</div>
+<div class="stat-content">
+<span class="stat-label">School</span>
+<span class="stat-value">Kean University</span>
+</div>
+</div>
+<!-- Card 2: Year -->
+<div class="stat-card">
+<div class="stat-icon-wrap">🎓</div>
+<div class="stat-content">
+<span class="stat-label">Year</span>
+<span class="stat-value">Senior</span>
+</div>
+</div>
+<!-- Card 3: Major -->
+<div class="stat-card">
+<div class="stat-icon-wrap">💻</div>
+<div class="stat-content">
+<span class="stat-label">Major</span>
+<span class="stat-value">Information Technology</span>
+</div>
+</div>
+<!-- Card 4: Focus -->
+<div class="stat-card">
+<div class="stat-icon-wrap" style="color: var(--accent-crimson); border-color: rgba(255, 51, 102, 0.3); background: rgba(255, 51, 102, 0.1);">🔒</div>
+<div class="stat-content">
+<span class="stat-label">Focus</span>
+<span class="stat-value" style="color: #38bdf8;">Cybersecurity</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT SIDE: Batcomputer / Cybersecurity Terminal -->
+<div class="hero-right">
+<div class="bat-terminal-container">
+<!-- Dual-Tone Ambient Glow Aura -->
+<div aria-hidden="true" class="bat-terminal-aura"></div>
+<!-- Terminal Window Panel -->
+<div class="bat-terminal">
+<div class="bat-terminal-header">
+<div class="bat-terminal-controls">
+<span class="bat-dot red"></span>
+<span class="bat-dot yellow"></span>
+<span class="bat-dot green"></span>
+</div>
+<span class="bat-terminal-title">batcomputer_ops // sec-console v2.4</span>
+<div class="bat-terminal-status">
+<span class="bat-terminal-status-dot"></span>
+<span>ONLINE: SECURE</span>
+</div>
+</div>
+<div class="bat-terminal-body">
+<div class="term-prompt-line">
+<span class="term-prompt-prefix">jovens@gotham-sec:~$</span>
+<span class="term-typed-cmd" id="terminal-cmd">whoami</span>
+<span class="term-cursor">█</span>
+</div>
+<div class="term-output-block" id="terminal-output">
+<!-- Populated dynamically by main.js -->
+<div class="term-output-item"><span class="term-output-key">Name:</span><span class="term-output-val highlight">Jovens Vilbrun</span></div>
+<div class="term-output-item"><span class="term-output-key">School:</span><span class="term-output-val">Kean University</span></div>
+<div class="term-output-item"><span class="term-output-key">Major:</span><span class="term-output-val">Information Technology</span></div>
+<div class="term-output-item"><span class="term-output-key">Year:</span><span class="term-output-val highlight">Senior</span></div>
+<div class="term-output-item"><span class="term-output-key">Concentration:</span><span class="term-output-val crimson">Cybersecurity</span></div>
+<div class="term-output-item"><span class="term-output-key">Career Goal:</span><span class="term-output-val highlight">Cybersecurity Analyst / SOC Analyst</span></div>
+</div>
+</div>
+<div class="bat-terminal-footer">
+<div class="bat-chips-title">
+<span>COMMAND CONTROLS:</span>
+<span style="font-size: 0.68rem; color: #64748b;">(Click to Execute)</span>
+</div>
+<div class="bat-chips-list">
+<button class="bat-chip-btn active" data-cmd="whoami">whoami</button>
+<button class="bat-chip-btn" data-cmd="skills --list">skills --list</button>
+<button class="bat-chip-btn" data-cmd="projects --show">projects --show</button>
+<button class="bat-chip-btn" data-cmd="career_goal">career_goal</button>
+<button class="bat-chip-btn" data-cmd="security_focus --active">security_focus --active</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ====================================================
          SECTION 2: FEATURED PROJECTS
          ==================================================== -->
-    <section id="featured-projects" class="sec-projects reveal-on-scroll">
-      <div class="container">
-        
-        <div class="section-headline">
-          <span class="badge badge-cyan">PORTFOLIO HIGHLIGHTS</span>
-          <h2>Featured Projects</h2>
-          <p>
+<section class="sec-projects reveal-on-scroll" id="featured-projects">
+<div class="container">
+<div class="section-headline">
+<span class="badge badge-cyan">PORTFOLIO HIGHLIGHTS</span>
+<h2>Featured Projects</h2>
+<p>
             Key academic and technical projects demonstrating web design, mobile development, and interactive software creation.
           </p>
-        </div>
-
-        <div class="projects-grid">
-          
-          <!-- PROJECT 1: Travel Destination Guide -->
-          <div class="project-card-redesign">
-            <div class="project-card-badge cyan">
-              <span>🌍</span>
-              <span>Web Design &bull; Travel Guide</span>
-            </div>
-            <h3 class="project-card-title">Travel Destination Guide</h3>
-            <p class="project-card-desc">
+</div>
+<div class="projects-grid">
+<!-- PROJECT 1: Travel Destination Guide -->
+<div class="project-card-redesign">
+<div class="project-card-badge cyan">
+<span>🌍</span>
+<span>Web Design • Travel Guide</span>
+</div>
+<h3 class="project-card-title">Travel Destination Guide</h3>
+<p class="project-card-desc">
               Travel Destination Guide is a website I built with HTML and CSS to help visitors explore places around the world. Each destination has its own page with a photo gallery, sample itinerary, attractions to visit, and a budget table for planning the trip. I designed the site to make comparing destinations and finding trip ideas easy.
             </p>
-            <div class="project-tech-tags">
-              <span class="tech-tag-pill">HTML5</span>
-              <span class="tech-tag-pill">CSS3</span>
-              <span class="tech-tag-pill">Responsive Design</span>
-              <span class="tech-tag-pill">Photo Gallery</span>
-              <span class="tech-tag-pill">Travel Planning</span>
-            </div>
-            <button class="project-card-btn open-project-modal-btn" data-project="travelGuide">
-              <span>View Project Details</span>
-              <span>&rarr;</span>
-            </button>
-          </div>
-
-          <!-- PROJECT 2: Budget Buddy -->
-          <div class="project-card-redesign">
-            <div class="project-card-badge amber">
-              <span>📱</span>
-              <span>Mobile App &bull; Android</span>
-            </div>
-            <h3 class="project-card-title">Budget Buddy</h3>
-            <p class="project-card-desc">
+<div class="project-tech-tags">
+<span class="tech-tag-pill">HTML5</span>
+<span class="tech-tag-pill">CSS3</span>
+<span class="tech-tag-pill">Responsive Design</span>
+<span class="tech-tag-pill">Photo Gallery</span>
+<span class="tech-tag-pill">Travel Planning</span>
+</div>
+<button class="project-card-btn open-project-modal-btn" data-project="travelGuide">
+<span>View Project Details</span>
+<span>→</span>
+</button>
+</div>
+<!-- PROJECT 2: Budget Buddy -->
+<div class="project-card-redesign">
+<div class="project-card-badge amber">
+<span>📱</span>
+<span>Mobile App • Android</span>
+</div>
+<h3 class="project-card-title">Budget Buddy</h3>
+<p class="project-card-desc">
               An Android application designed to help users track expenses, organize spending categories, set monthly limits, and view spending summaries with clean visualizations and local persistence.
             </p>
-            <div class="project-tech-tags">
-              <span class="tech-tag-pill">Java</span>
-              <span class="tech-tag-pill">Android Studio</span>
-              <span class="tech-tag-pill">SQLite</span>
-              <span class="tech-tag-pill">Mobile UI/UX</span>
-              <span class="tech-tag-pill">Finance</span>
-            </div>
-            <button class="project-card-btn open-project-modal-btn" data-project="budgetBuddy">
-              <span>View Project Details</span>
-              <span>&rarr;</span>
-            </button>
-          </div>
-
-          <!-- PROJECT 3: Lava Leap -->
-          <div class="project-card-redesign">
-            <div class="project-card-badge purple">
-              <span>🔥</span>
-              <span>Android Studio &bull; 2D Mobile Game</span>
-            </div>
-            <h3 class="project-card-title">Lava Leap</h3>
-            <p class="project-card-desc">
+<div class="project-tech-tags">
+<span class="tech-tag-pill">Java</span>
+<span class="tech-tag-pill">Android Studio</span>
+<span class="tech-tag-pill">SQLite</span>
+<span class="tech-tag-pill">Mobile UI/UX</span>
+<span class="tech-tag-pill">Finance</span>
+</div>
+<button class="project-card-btn open-project-modal-btn" data-project="budgetBuddy">
+<span>View Project Details</span>
+<span>→</span>
+</button>
+</div>
+<!-- PROJECT 3: Lava Leap -->
+<div class="project-card-redesign">
+<div class="project-card-badge purple">
+<span>🔥</span>
+<span>Android Studio • 2D Mobile Game</span>
+</div>
+<h3 class="project-card-title">Lava Leap</h3>
+<p class="project-card-desc">
               Lava Leap is a 2D mobile game I created in Android Studio. Players jump across moving platforms while lava rises beneath them, collecting coins and trying to survive as long as possible. The game features increasing difficulty, power-ups, and a high-score system that makes each run a chance to beat your personal best.
             </p>
-            <div class="project-tech-tags">
-              <span class="tech-tag-pill">Java</span>
-              <span class="tech-tag-pill">Android Studio</span>
-              <span class="tech-tag-pill">2D Game</span>
-              <span class="tech-tag-pill">Power-Ups</span>
-              <span class="tech-tag-pill">High Score</span>
-            </div>
-            <div class="project-card-actions">
-              <button class="project-card-btn open-project-modal-btn" data-project="lavaLeap">
-                <span>View Project Details</span>
-                <span>&rarr;</span>
-              </button>
-              <button class="project-card-btn project-card-btn-demo" id="open-lava-demo" type="button">
-                <span>Play Mini Demo</span>
-                <span>🎮</span>
-              </button>
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================
+<div class="project-tech-tags">
+<span class="tech-tag-pill">Java</span>
+<span class="tech-tag-pill">Android Studio</span>
+<span class="tech-tag-pill">2D Game</span>
+<span class="tech-tag-pill">Power-Ups</span>
+<span class="tech-tag-pill">High Score</span>
+</div>
+<div class="project-card-actions">
+<button class="project-card-btn open-project-modal-btn" data-project="lavaLeap">
+<span>View Project Details</span>
+<span>→</span>
+</button>
+<button class="project-card-btn project-card-btn-demo" id="open-lava-demo" type="button">
+<span>Play Mini Demo</span>
+<span>🎮</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ====================================================
          SECTION 3: TECHNOLOGIES I USE (Horizontal Marquee)
          ==================================================== -->
-    <section id="technologies" class="sec-tech reveal-on-scroll">
-      <div class="container">
-        
-        <div class="section-headline">
-          <span class="badge badge-gotham">TOOLKIT & ENVIRONMENT</span>
-          <h2>Technologies I Use</h2>
-          <p>
+<section class="sec-tech reveal-on-scroll" id="technologies">
+<div class="container">
+<div class="section-headline">
+<span class="badge badge-gotham">TOOLKIT &amp; ENVIRONMENT</span>
+<h2>Technologies I Use</h2>
+<p>
             Languages, frameworks, database engines, and development tools I leverage to engineer software and security workflows.
           </p>
-        </div>
-
-        <div class="tech-marquee-wrapper">
-          <div class="tech-marquee-track">
-            
-            <!-- Loop 1: 11 Technologies -->
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #38bdf8;">🐍</span>
-              <span class="tech-strip-name">Python</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #ef4444;">☕</span>
-              <span class="tech-strip-name">Java</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #f97316;">🌐</span>
-              <span class="tech-strip-name">HTML</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #06b6d4;">🎨</span>
-              <span class="tech-strip-name">CSS</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #3b82f6;">🐬</span>
-              <span class="tech-strip-name">MySQL</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #facc15;">🐧</span>
-              <span class="tech-strip-name">Linux</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #f43f5e;">📦</span>
-              <span class="tech-strip-name">Git</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #0284c7;">💻</span>
-              <span class="tech-strip-name">VS Code</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #22c55e;">🤖</span>
-              <span class="tech-strip-name">Android Studio</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #cbd5e1;">🎮</span>
-              <span class="tech-strip-name">Unity</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #6366f1;">📦</span>
-              <span class="tech-strip-name">VirtualBox</span>
-            </div>
-
-            <!-- Loop 2: Identical set for seamless infinite scroll -->
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #38bdf8;">🐍</span>
-              <span class="tech-strip-name">Python</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #ef4444;">☕</span>
-              <span class="tech-strip-name">Java</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #f97316;">🌐</span>
-              <span class="tech-strip-name">HTML</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #06b6d4;">🎨</span>
-              <span class="tech-strip-name">CSS</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #3b82f6;">🐬</span>
-              <span class="tech-strip-name">MySQL</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #facc15;">🐧</span>
-              <span class="tech-strip-name">Linux</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #f43f5e;">📦</span>
-              <span class="tech-strip-name">Git</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #0284c7;">💻</span>
-              <span class="tech-strip-name">VS Code</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #22c55e;">🤖</span>
-              <span class="tech-strip-name">Android Studio</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #cbd5e1;">🎮</span>
-              <span class="tech-strip-name">Unity</span>
-            </div>
-            <div class="tech-strip-card">
-              <span class="tech-icon-svg" style="color: #6366f1;">📦</span>
-              <span class="tech-strip-name">VirtualBox</span>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================
+</div>
+<div class="tech-marquee-wrapper">
+<div class="tech-marquee-track">
+<!-- Loop 1: 11 Technologies -->
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #38bdf8;">🐍</span>
+<span class="tech-strip-name">Python</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #ef4444;">☕</span>
+<span class="tech-strip-name">Java</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #f97316;">🌐</span>
+<span class="tech-strip-name">HTML</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #06b6d4;">🎨</span>
+<span class="tech-strip-name">CSS</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #3b82f6;">🐬</span>
+<span class="tech-strip-name">MySQL</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #facc15;">🐧</span>
+<span class="tech-strip-name">Linux</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #f43f5e;">📦</span>
+<span class="tech-strip-name">Git</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #0284c7;">💻</span>
+<span class="tech-strip-name">VS Code</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #22c55e;">🤖</span>
+<span class="tech-strip-name">Android Studio</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #cbd5e1;">🎮</span>
+<span class="tech-strip-name">Unity</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #6366f1;">📦</span>
+<span class="tech-strip-name">VirtualBox</span>
+</div>
+<!-- Loop 2: Identical set for seamless infinite scroll -->
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #38bdf8;">🐍</span>
+<span class="tech-strip-name">Python</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #ef4444;">☕</span>
+<span class="tech-strip-name">Java</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #f97316;">🌐</span>
+<span class="tech-strip-name">HTML</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #06b6d4;">🎨</span>
+<span class="tech-strip-name">CSS</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #3b82f6;">🐬</span>
+<span class="tech-strip-name">MySQL</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #facc15;">🐧</span>
+<span class="tech-strip-name">Linux</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #f43f5e;">📦</span>
+<span class="tech-strip-name">Git</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #0284c7;">💻</span>
+<span class="tech-strip-name">VS Code</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #22c55e;">🤖</span>
+<span class="tech-strip-name">Android Studio</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #cbd5e1;">🎮</span>
+<span class="tech-strip-name">Unity</span>
+</div>
+<div class="tech-strip-card">
+<span class="tech-icon-svg" style="color: #6366f1;">📦</span>
+<span class="tech-strip-name">VirtualBox</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ====================================================
          SECTION 4: CURRENT GOALS & QUICK ABOUT ME
          ==================================================== -->
-    <section id="goals-about" class="sec-goals-about reveal-on-scroll">
-      <div class="container">
-        
-        <!-- SUBSECTION: CURRENT GOALS -->
-        <div class="section-headline">
-          <span class="badge badge-cyan">ROADMAP & ASPIRATIONS</span>
-          <h2>Current Goals</h2>
-          <p>
+<section class="sec-goals-about reveal-on-scroll" id="goals-about">
+<div class="container">
+<!-- SUBSECTION: CURRENT GOALS -->
+<div class="section-headline">
+<span class="badge badge-cyan">ROADMAP &amp; ASPIRATIONS</span>
+<h2>Current Goals</h2>
+<p>
             Key academic, professional, and practical milestones I am working toward as I complete my degree and launch my cybersecurity career.
           </p>
-        </div>
-
-        <div class="goals-grid">
-          
-          <!-- Goal 1 -->
-          <div class="goal-card">
-            <div class="goal-icon-box">🎓</div>
-            <h3 class="goal-card-title">Graduate from Kean University</h3>
-            <p class="goal-card-desc">
+</div>
+<div class="goals-grid">
+<!-- Goal 1 -->
+<div class="goal-card">
+<div class="goal-icon-box">🎓</div>
+<h3 class="goal-card-title">Graduate from Kean University</h3>
+<p class="goal-card-desc">
               Successfully complete my B.S. in Information Technology with a Cybersecurity concentration, maintaining strong academic performance.
             </p>
-          </div>
-
-          <!-- Goal 2 -->
-          <div class="goal-card">
-            <div class="goal-icon-box" style="border-color: rgba(255, 51, 102, 0.35);">🛡️</div>
-            <h3 class="goal-card-title">Earn CompTIA Security+</h3>
-            <p class="goal-card-desc">
+</div>
+<!-- Goal 2 -->
+<div class="goal-card">
+<div class="goal-icon-box" style="border-color: rgba(255, 51, 102, 0.35);">🛡️</div>
+<h3 class="goal-card-title">Earn CompTIA Security+</h3>
+<p class="goal-card-desc">
               Achieve industry-recognized certification validating expertise in network security, threat detection, cryptography, and risk management.
             </p>
-          </div>
-
-          <!-- Goal 3 -->
-          <div class="goal-card">
-            <div class="goal-icon-box">💻</div>
-            <h3 class="goal-card-title">Build More Cybersecurity Projects</h3>
-            <p class="goal-card-desc">
+</div>
+<!-- Goal 3 -->
+<div class="goal-card">
+<div class="goal-icon-box">💻</div>
+<h3 class="goal-card-title">Build More Cybersecurity Projects</h3>
+<p class="goal-card-desc">
               Develop hands-on security applications, network packet analysis tools, and interactive defense exercises like phishing simulators.
             </p>
-          </div>
-
-          <!-- Goal 4 -->
-          <div class="goal-card">
-            <div class="goal-icon-box" style="border-color: rgba(16, 185, 129, 0.35);">🚀</div>
-            <h3 class="goal-card-title">Gain Hands-On IT / Cybersecurity Experience</h3>
-            <p class="goal-card-desc">
+</div>
+<!-- Goal 4 -->
+<div class="goal-card">
+<div class="goal-icon-box" style="border-color: rgba(16, 185, 129, 0.35);">🚀</div>
+<h3 class="goal-card-title">Gain Hands-On IT / Cybersecurity Experience</h3>
+<p class="goal-card-desc">
               Secure a role as a Cybersecurity Analyst or SOC Analyst to protect enterprise infrastructures, investigate real incidents, and solve practical threats.
             </p>
-          </div>
-
-        </div>
-
-        <!-- SUBSECTION: QUICK ABOUT ME -->
-        <div class="about-summary-wrapper">
-          <div class="about-summary-card">
-            
-            <div class="about-summary-header">
-              <div>
-                <span class="badge badge-gotham" style="margin-bottom: 0.4rem;">BACKGROUND OVERVIEW</span>
-                <h3 style="font-size: 1.6rem; color: #ffffff; margin-bottom: 0;">Quick About Me</h3>
-              </div>
-              <span class="about-location-pill">
-                <span>📍</span>
-                <span>Elizabeth, New Jersey</span>
-              </span>
-            </div>
-
-            <div class="about-summary-body">
-              <p>
+</div>
+</div>
+<!-- SUBSECTION: QUICK ABOUT ME -->
+<div class="about-summary-wrapper">
+<div class="about-summary-card">
+<div class="about-summary-header">
+<div>
+<span class="badge badge-gotham" style="margin-bottom: 0.4rem;">BACKGROUND OVERVIEW</span>
+<h3 style="font-size: 1.6rem; color: #ffffff; margin-bottom: 0;">Quick About Me</h3>
+</div>
+<span class="about-location-pill">
+<span>📍</span>
+<span>Elizabeth, New Jersey</span>
+</span>
+</div>
+<div class="about-summary-body">
+<p>
                 I am from <strong>Elizabeth, New Jersey</strong>, and currently studying <strong>Information Technology</strong> with a <strong>Cybersecurity concentration</strong> at Kean University. I have always been fascinated by computers, cybersecurity, programming, and technology — from understanding how hardware components interact inside a custom-built PC to learning how network firewalls and defense protocols protect vital systems from attackers.
               </p>
-              <p>
+<p>
                 My academic focus connects theoretical principles with practical implementation, preparing me for high-impact security operations roles. Outside of academics and computing, I stay balanced, healthy, and energized through a variety of hobbies:
               </p>
-            </div>
-
-            <!-- Hobby Tags -->
-            <div class="about-hobbies-row">
-              <span class="hobby-pill"><span>🎮</span> <span>Gaming</span></span>
-              <span class="hobby-pill"><span>🏀</span> <span>Basketball</span></span>
-              <span class="hobby-pill"><span>⚽</span> <span>Soccer</span></span>
-              <span class="hobby-pill"><span>🏋️</span> <span>Gym &amp; Working Out</span></span>
-              <span class="hobby-pill"><span>🌲</span> <span>Hiking</span></span>
-              <span class="hobby-pill"><span>🎨</span> <span>Drawing &amp; Painting</span></span>
-            </div>
-
-            <div>
-              <a href="about.html" class="btn-gotham-primary" style="font-size: 0.92rem; padding: 0.65rem 1.3rem;">
-                <span>Read Full Profile &amp; Coursework</span>
-                <span>&rarr;</span>
-              </a>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ====================================================
+</div>
+<!-- Hobby Tags -->
+<div class="about-hobbies-row">
+<span class="hobby-pill"><span>🎮</span> <span>Gaming</span></span>
+<span class="hobby-pill"><span>🏀</span> <span>Basketball</span></span>
+<span class="hobby-pill"><span>⚽</span> <span>Soccer</span></span>
+<span class="hobby-pill"><span>🏋️</span> <span>Gym &amp; Working Out</span></span>
+<span class="hobby-pill"><span>🌲</span> <span>Hiking</span></span>
+<span class="hobby-pill"><span>🎨</span> <span>Drawing &amp; Painting</span></span>
+</div>
+<div>
+<a class="btn-gotham-primary" href="about.html" style="font-size: 0.92rem; padding: 0.65rem 1.3rem;">
+<span>Read Full Profile &amp; Coursework</span>
+<span>→</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ====================================================
          SECTION 5: INTERACTIVE CYBERBOT SPOTLIGHT
          ==================================================== -->
-    <section class="container" style="margin-top: 4.5rem; margin-bottom: 4rem;">
-      <div class="ai-spotlight-card" style="border: 1px solid rgba(0, 229, 255, 0.25); background: rgba(10, 18, 32, 0.85); box-shadow: 0 15px 40px rgba(0,0,0,0.6);">
-        <div class="ai-spotlight-header">
-          <div class="ai-avatar-badge" style="background: rgba(0, 229, 255, 0.15); border: 1px solid var(--accent-cyan);">🛡️</div>
-          <div>
-            <span class="badge badge-cyan" style="margin-bottom: 0.25rem;">Interactive Command Assistant</span>
-            <h2 style="font-size: 1.55rem; margin-bottom: 0.35rem; color: #ffffff;">Ask Jovens AI</h2>
-            <p style="margin-bottom: 0; color: #94a3b8; font-size: 0.95rem;">
+<section class="container" style="margin-top: 4.5rem; margin-bottom: 4rem;">
+<div class="ai-spotlight-card" style="border: 1px solid rgba(0, 229, 255, 0.25); background: rgba(10, 18, 32, 0.85); box-shadow: 0 15px 40px rgba(0,0,0,0.6);">
+<div class="ai-spotlight-header">
+<div class="ai-avatar-badge" style="background: rgba(0, 229, 255, 0.15); border: 1px solid var(--accent-cyan);">🛡️</div>
+<div>
+<span class="badge badge-cyan" style="margin-bottom: 0.25rem;">Interactive Command Assistant</span>
+<h2 style="font-size: 1.55rem; margin-bottom: 0.35rem; color: #ffffff;">Ask Jovens AI</h2>
+<p style="margin-bottom: 0; color: #94a3b8; font-size: 0.95rem;">
               Have questions about Jovens' coursework, projects, favorite technologies, security philosophy, or sports? Chat with Jovens AI directly below or speak using the built-in microphone!
             </p>
-          </div>
-        </div>
-
-        <div class="ai-spotlight-input-row">
-          <input type="text" id="section-chat-input" class="ai-spotlight-input" placeholder="Ask a question (e.g., 'What are Jovens\' career goals?' or 'What is the CIA Triad?')..." autocomplete="off">
-          <button id="section-chat-send" class="btn-gotham-primary" style="padding: 0.75rem 1.4rem; white-space: nowrap;">Ask Jovens AI &rarr;</button>
-        </div>
-
-        <div class="ai-chips-wrap">
-          <span style="font-size: 0.8rem; color: var(--text-muted); align-self: center; margin-right: 0.25rem;">Quick queries:</span>
-          <button class="section-quick-chip" data-query="Tell me about Jovens">Who is Jovens?</button>
-          <button class="section-quick-chip" data-query="What projects has Jovens worked on?">Featured projects?</button>
-          <button class="section-quick-chip" data-query="What are Jovens' career goals?">Career goals?</button>
-          <button class="section-quick-chip" data-query="What technologies does Jovens use?">Technologies used?</button>
-          <button class="section-quick-chip" data-query="What is the CIA Triad?">Explain CIA Triad</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================
+</div>
+</div>
+<div class="ai-spotlight-input-row">
+<input autocomplete="off" class="ai-spotlight-input" id="section-chat-input" placeholder="Ask a question (e.g., 'What are Jovens\' career goals?' or 'What is the CIA Triad?')..." type="text"/>
+<button class="btn-gotham-primary" id="section-chat-send" style="padding: 0.75rem 1.4rem; white-space: nowrap;">Ask Jovens AI →</button>
+</div>
+<div class="ai-chips-wrap">
+<span style="font-size: 0.8rem; color: var(--text-muted); align-self: center; margin-right: 0.25rem;">Quick queries:</span>
+<button class="section-quick-chip" data-query="Tell me about Jovens">Who is Jovens?</button>
+<button class="section-quick-chip" data-query="What projects has Jovens worked on?">Featured projects?</button>
+<button class="section-quick-chip" data-query="What are Jovens' career goals?">Career goals?</button>
+<button class="section-quick-chip" data-query="What technologies does Jovens use?">Technologies used?</button>
+<button class="section-quick-chip" data-query="What is the CIA Triad?">Explain CIA Triad</button>
+</div>
+</div>
+</section>
+<!-- ====================================================
          SECTION 6: EXPLORE THE REST OF THE SITE
          ==================================================== -->
-    <section class="container" style="margin-bottom: 5rem;">
-      <div class="section-header">
-        <span class="badge badge-gotham">SITE DIRECTORY</span>
-        <h2 style="font-size: 1.85rem;">Explore More Pages</h2>
-        <p>Navigate to detailed sections covering my coursework, technical tooling, and cybersecurity perspectives:</p>
-      </div>
-      
-      <div class="threat-directory-grid">
+<section class="container" style="margin-bottom: 5rem;">
+<div class="section-header">
+<span class="badge badge-gotham">SITE DIRECTORY</span>
+<h2 style="font-size: 1.85rem;">Explore More Pages</h2>
+<p>Navigate to detailed sections covering my coursework, technical tooling, and cybersecurity perspectives:</p>
+</div>
+<div class="threat-directory-grid">
 <div class="card"><span class="badge badge-purple">FINAL PROJECT</span><h3 class="card-title">Assignment 12 · Final Research &amp; Project</h3><p class="card-text">Complete coursework directory, six-page research paper, Kaggle dataset, research findings and course conclusion.</p><a class="btn btn-outline" href="assignment12.html" style="margin-top:1rem">View Final Project →</a></div>
 <div class="card"><span class="badge badge-purple">Assignment 11</span><h3 class="card-title">Research Paper</h3><p class="card-text">Dataset audit, domain-grouped model comparison, external evaluation, figures and reproducibility materials.</p><a class="btn btn-outline" href="assignment11.html" style="margin-top:1rem">View Assignment 11 →</a></div>
 <div class="card"><span class="badge badge-purple">Assignment 10</span><h3 class="card-title">Experimental Evaluation</h3><p class="card-text">Earlier benchmark experiments and evaluation metrics.</p><a class="btn btn-outline" href="assignment10.html" style="margin-top:1rem">View Assignment 10 →</a></div>
-        <div class="card" style="border: 1px solid rgba(255,255,255,0.08); background: rgba(13, 20, 32, 0.75);">
-          <span class="badge badge-cyan" style="width: fit-content;">Page 2</span>
-          <h3 class="card-title">About Me</h3>
-          <p class="card-text">Explore senior standing at Kean University, completed and ongoing coursework, skills matrix, hobbies, and privacy commitment.</p>
-          <a href="about.html" class="btn btn-outline" style="margin-top: 1rem;">View Profile &rarr;</a>
-        </div>
-
-        <div class="card" style="border: 1px solid rgba(255,255,255,0.08); background: rgba(13, 20, 32, 0.75);">
-          <span class="badge badge-purple" style="width: fit-content;">Page 3</span>
-          <h3 class="card-title">Technology Interests</h3>
-          <p class="card-text">Read in-depth responses regarding favorite computer systems, networking skills, and the journey toward becoming a SOC Analyst.</p>
-          <a href="technology.html" class="btn btn-outline" style="margin-top: 1rem;">View Tech Interests &rarr;</a>
-        </div>
-
-        <div class="card" style="border: 1px solid rgba(255,255,255,0.08); background: rgba(13, 20, 32, 0.75);">
-          <span class="badge badge-emerald" style="width: fit-content;">Page 4</span>
-          <h3 class="card-title">Cybersecurity Awareness</h3>
-          <p class="card-text">Learn about the meaning of cybersecurity, current security habits, semester goals, and the full Phishing Awareness Web App proposal.</p>
-          <a href="cybersecurity.html" class="btn btn-outline" style="margin-top: 1rem;">View Awareness &rarr;</a>
-        </div>
-
-        <div class="card" style="border: 1px solid rgba(255,255,255,0.08); background: rgba(13, 20, 32, 0.75);">
-          <span class="badge badge-purple" style="width: fit-content;">Page 5</span>
-          <h3 class="card-title">AI Digital Person</h3>
-          <p class="card-text">Upload a photo, generate a digital avatar, talk using your microphone, ask questions, and receive text and spoken answers.</p>
-          <a href="digital-person.html" class="btn btn-outline" style="margin-top: 1rem;">Launch Digital Person &rarr;</a>
-        </div>
-
-        <div class="card" style="border: 1px solid rgba(255,255,255,0.08); background: rgba(13, 20, 32, 0.75);">
-          <span class="badge badge-red" style="width: fit-content;">Page 6</span>
-          <h3 class="card-title">Threat Model</h3>
-          <p class="card-text">Review the website architecture, assets, trust boundaries, STRIDE threats, risk levels, and security controls for this portfolio and Jovens AI.</p>
-          <a href="threat-model.html" class="btn btn-outline" style="margin-top: 1rem;">View Threat Model &rarr;</a>
-        </div>
-        <div class="card">
-          <div class="card-icon">🏗️</div>
-          <span class="badge badge-cyan" style="width: fit-content;">Page 7</span>
-          <h3 class="card-title">Secure Web Architecture</h3>
-          <p class="card-text">Assignment 3 design showing the frontend, web server, application layer, database, authentication, authorization, encryption, sessions, and input validation.</p>
-          <a href="secure-architecture.html" class="btn btn-outline" style="margin-top: 1rem;">View Secure Architecture &rarr;</a>
-        </div>
-
-
-        <div class="card">
-          <div class="card-icon">🧠</div>
-          <span class="badge badge-purple" style="width: fit-content;">Security ML Project</span>
-          <h3 class="card-title">Phishing URL Detection</h3>
-          <p class="card-text">A Kaggle machine-learning project using Logistic Regression and Random Forest to study phishing URL detection, model evaluation, false positives, false negatives, and security implications.</p>
-          <a href="phishing-ml-project.html" class="btn btn-outline" style="margin-top: 1rem;">View ML Project &rarr;</a>
-        </div>
-        <div class="card">
-          <div class="card-icon">🧬</div>
-          <span class="badge badge-purple" style="width: fit-content;">Assignment 6</span>
-          <h3 class="card-title">XSS Security & AI Research</h3>
-          <p class="card-text">A safe XSS input-handling lab plus a research experiment comparing a phishing-detection baseline with imbalance-aware improved models.</p>
-          <a href="assignment6.html" class="btn btn-outline" style="margin-top: 1rem;">View Assignment 6 &rarr;</a>
-        </div>
-        <div class="card">
-          <div class="card-icon">🌐</div>
-          <span class="badge badge-cyan" style="width: fit-content;">Assignment 7</span>
-          <h3 class="card-title">DoS/DDoS &amp; Website Availability</h3>
-          <p class="card-text">A safe public-dataset investigation of network traffic, DDoS patterns, abnormal behavior, detection methods, and defensive controls that protect website availability.</p>
-          <a href="assignment7.html" class="btn btn-outline" style="margin-top: 1rem;">View Assignment 7 &rarr;</a>
-        </div>
-        <div class="card">
-          <div class="card-icon">🛡️</div>
-          <span class="badge badge-purple" style="width: fit-content;">Assignment 8</span>
-          <h3 class="card-title">Intrusion Detection &amp; AI Website Control</h3>
-          <p class="card-text">A security-monitoring dashboard plus Jovens AI voice and natural-language controls for authorized website actions and cybersecurity education.</p>
-          <a href="assignment8.html" class="btn btn-outline" style="margin-top: 1rem;">View Assignment 8 &rarr;</a>
-        </div>
-        <div class="card">
-          <div class="card-icon">📊</div>
-          <span class="badge badge-purple" style="width: fit-content;">Assignment 9</span>
-          <h3 class="card-title">Phishing Research &amp; Model Comparison</h3>
-          <p class="card-text">A real 10-model phishing URL experiment, class-balanced stacking ensemble, robustness testing, research paper sections, charts, and reproducible code.</p>
-          <a href="assignment9.html" class="btn btn-outline" style="margin-top: 1rem;">View Assignment 9 &rarr;</a>
-        </div>
-        <div class="card">
-          <div class="card-icon">🌐</div>
-          <span class="badge badge-emerald" style="width: fit-content;">Lab 1</span>
-          <h3 class="card-title">Identity &amp; Security</h3>
-          <p class="card-text">A hands-on TCP/IP networking lab using ipconfig, ping, tracert, and ARP to examine computer identity, connectivity, routing paths, DHCP, and address resolution.</p>
-          <a href="lab1-identity-security.html" class="btn btn-outline" style="margin-top: 1rem;">View Lab 1 &rarr;</a>
-        </div>
-        <div class="card">
-          <div class="card-icon">🔬</div>
-          <span class="badge badge-cyan" style="width: fit-content;">Lab 2</span>
-          <h3 class="card-title">Network Configuration &amp; Connectivity</h3>
-          <p class="card-text">Windows name resolution, hosts file tests, DNS and netstat analysis, IPv6 configuration, and Wireshark evidence from hands-on network security lab work.</p>
-          <a href="lab2-network-configuration.html" class="btn btn-outline" style="margin-top: 1rem;">View Lab 2 &rarr;</a>
-        </div>
-        <div class="card">
-          <div class="card-icon">📡</div>
-          <span class="badge badge-purple" style="width: fit-content;">Lab 3</span>
-          <h3 class="card-title">Network Transport &amp; Applications</h3>
-          <p class="card-text">Wireshark analysis of ARP, ICMP, DNS over UDP, TCP connection behavior, SSH/SFTP attempts, HTTPS/TLS traffic, and email-security concepts.</p>
-          <a href="lab3-network-transport-applications.html" class="btn btn-outline" style="margin-top: 1rem;">View Lab 3 &rarr;</a>
-        </div>
-<div class="card"><div class="card-icon">⌘</div><span class="badge badge-cyan" style="width:fit-content">Lab 4</span><h3 class="card-title">Port Scanning &amp; System Vulnerability</h3><p class="card-text">Nmap host discovery, Wireshark TCP analysis, CVE research, Windows audit policies and Nessus assessment.</p><a href="lab4-port-scanning-vulnerabilities.html" class="btn btn-outline" style="margin-top:1rem">View Lab 4 &rarr;</a></div><div class="card"><div class="card-icon">🔐</div><span class="badge badge-cyan" style="width:fit-content">Lab 5</span><h3 class="card-title">Password Cracking</h3><p class="card-text">Controlled password-security experiments using synthetic accounts, DES-crypt, MD5-crypt and dictionary-based testing. Includes reported results, evidence and defensive lessons.</p><a class="btn btn-outline" href="lab5-password-cracking.html" style="margin-top:1rem">View Lab 5 →</a></div><div class="card"><div class="card-icon">🖼️</div><span class="badge badge-cyan" style="width:fit-content">Lab 6</span><h3 class="card-title">Steganography &amp; Easter Eggs</h3><p class="card-text">Hidden text in images, website transfer, antivirus observations and software Easter eggs.</p><a class="btn btn-outline" href="lab6-steganography-easter-eggs.html" style="margin-top:1rem">View Lab 6 →</a></div>
-        <div class="card">
-          <div class="card-icon">🧪</div>
-          <span class="badge badge-red" style="width: fit-content;">Assignment 5</span>
-          <h3 class="card-title">SQL Injection Lab</h3>
-          <p class="card-text">A controlled lab comparing vulnerable SQL construction with secure input validation, parameterized queries, prepared statements, and protected database access.</p>
-          <a href="sql-injection-lab.html" class="btn btn-outline" style="margin-top: 1rem;">View SQL Injection Lab &rarr;</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ====================================================
+<div class="card" style="border: 1px solid rgba(255,255,255,0.08); background: rgba(13, 20, 32, 0.75);">
+<span class="badge badge-cyan" style="width: fit-content;">Page 2</span>
+<h3 class="card-title">About Me</h3>
+<p class="card-text">Explore senior standing at Kean University, completed and ongoing coursework, skills matrix, hobbies, and privacy commitment.</p>
+<a class="btn btn-outline" href="about.html" style="margin-top: 1rem;">View Profile →</a>
+</div>
+<div class="card" style="border: 1px solid rgba(255,255,255,0.08); background: rgba(13, 20, 32, 0.75);">
+<span class="badge badge-purple" style="width: fit-content;">Page 3</span>
+<h3 class="card-title">Technology Interests</h3>
+<p class="card-text">Read in-depth responses regarding favorite computer systems, networking skills, and the journey toward becoming a SOC Analyst.</p>
+<a class="btn btn-outline" href="technology.html" style="margin-top: 1rem;">View Tech Interests →</a>
+</div>
+<div class="card" style="border: 1px solid rgba(255,255,255,0.08); background: rgba(13, 20, 32, 0.75);">
+<span class="badge badge-emerald" style="width: fit-content;">Page 4</span>
+<h3 class="card-title">Cybersecurity Awareness</h3>
+<p class="card-text">Learn about the meaning of cybersecurity, current security habits, semester goals, and the full Phishing Awareness Web App proposal.</p>
+<a class="btn btn-outline" href="cybersecurity.html" style="margin-top: 1rem;">View Awareness →</a>
+</div>
+<div class="card" style="border: 1px solid rgba(255,255,255,0.08); background: rgba(13, 20, 32, 0.75);">
+<span class="badge badge-purple" style="width: fit-content;">Page 5</span>
+<h3 class="card-title">AI Digital Person</h3>
+<p class="card-text">Upload a photo, generate a digital avatar, talk using your microphone, ask questions, and receive text and spoken answers.</p>
+<a class="btn btn-outline" href="digital-person.html" style="margin-top: 1rem;">Launch Digital Person →</a>
+</div>
+<div class="card" style="border: 1px solid rgba(255,255,255,0.08); background: rgba(13, 20, 32, 0.75);">
+<span class="badge badge-red" style="width: fit-content;">Page 6</span>
+<h3 class="card-title">Threat Model</h3>
+<p class="card-text">Review the website architecture, assets, trust boundaries, STRIDE threats, risk levels, and security controls for this portfolio and Jovens AI.</p>
+<a class="btn btn-outline" href="threat-model.html" style="margin-top: 1rem;">View Threat Model →</a>
+</div>
+<div class="card">
+<div class="card-icon">🏗️</div>
+<span class="badge badge-cyan" style="width: fit-content;">Page 7</span>
+<h3 class="card-title">Secure Web Architecture</h3>
+<p class="card-text">Assignment 3 design showing the frontend, web server, application layer, database, authentication, authorization, encryption, sessions, and input validation.</p>
+<a class="btn btn-outline" href="secure-architecture.html" style="margin-top: 1rem;">View Secure Architecture →</a>
+</div>
+<div class="card">
+<div class="card-icon">🧠</div>
+<span class="badge badge-purple" style="width: fit-content;">Security ML Project</span>
+<h3 class="card-title">Phishing URL Detection</h3>
+<p class="card-text">A Kaggle machine-learning project using Logistic Regression and Random Forest to study phishing URL detection, model evaluation, false positives, false negatives, and security implications.</p>
+<a class="btn btn-outline" href="phishing-ml-project.html" style="margin-top: 1rem;">View ML Project →</a>
+</div>
+<div class="card">
+<div class="card-icon">🧬</div>
+<span class="badge badge-purple" style="width: fit-content;">Assignment 6</span>
+<h3 class="card-title">XSS Security &amp; AI Research</h3>
+<p class="card-text">A safe XSS input-handling lab plus a research experiment comparing a phishing-detection baseline with imbalance-aware improved models.</p>
+<a class="btn btn-outline" href="assignment6.html" style="margin-top: 1rem;">View Assignment 6 →</a>
+</div>
+<div class="card">
+<div class="card-icon">🌐</div>
+<span class="badge badge-cyan" style="width: fit-content;">Assignment 7</span>
+<h3 class="card-title">DoS/DDoS &amp; Website Availability</h3>
+<p class="card-text">A safe public-dataset investigation of network traffic, DDoS patterns, abnormal behavior, detection methods, and defensive controls that protect website availability.</p>
+<a class="btn btn-outline" href="assignment7.html" style="margin-top: 1rem;">View Assignment 7 →</a>
+</div>
+<div class="card">
+<div class="card-icon">🛡️</div>
+<span class="badge badge-purple" style="width: fit-content;">Assignment 8</span>
+<h3 class="card-title">Intrusion Detection &amp; AI Website Control</h3>
+<p class="card-text">A security-monitoring dashboard plus Jovens AI voice and natural-language controls for authorized website actions and cybersecurity education.</p>
+<a class="btn btn-outline" href="assignment8.html" style="margin-top: 1rem;">View Assignment 8 →</a>
+</div>
+<div class="card">
+<div class="card-icon">📊</div>
+<span class="badge badge-purple" style="width: fit-content;">Assignment 9</span>
+<h3 class="card-title">Phishing Research &amp; Model Comparison</h3>
+<p class="card-text">A real 10-model phishing URL experiment, class-balanced stacking ensemble, robustness testing, research paper sections, charts, and reproducible code.</p>
+<a class="btn btn-outline" href="assignment9.html" style="margin-top: 1rem;">View Assignment 9 →</a>
+</div>
+<div class="card">
+<div class="card-icon">🌐</div>
+<span class="badge badge-emerald" style="width: fit-content;">Lab 1</span>
+<h3 class="card-title">Identity &amp; Security</h3>
+<p class="card-text">A hands-on TCP/IP networking lab using ipconfig, ping, tracert, and ARP to examine computer identity, connectivity, routing paths, DHCP, and address resolution.</p>
+<a class="btn btn-outline" href="lab1-identity-security.html" style="margin-top: 1rem;">View Lab 1 →</a>
+</div>
+<div class="card">
+<div class="card-icon">🔬</div>
+<span class="badge badge-cyan" style="width: fit-content;">Lab 2</span>
+<h3 class="card-title">Network Configuration &amp; Connectivity</h3>
+<p class="card-text">Windows name resolution, hosts file tests, DNS and netstat analysis, IPv6 configuration, and Wireshark evidence from hands-on network security lab work.</p>
+<a class="btn btn-outline" href="lab2-network-configuration.html" style="margin-top: 1rem;">View Lab 2 →</a>
+</div>
+<div class="card">
+<div class="card-icon">📡</div>
+<span class="badge badge-purple" style="width: fit-content;">Lab 3</span>
+<h3 class="card-title">Network Transport &amp; Applications</h3>
+<p class="card-text">Wireshark analysis of ARP, ICMP, DNS over UDP, TCP connection behavior, SSH/SFTP attempts, HTTPS/TLS traffic, and email-security concepts.</p>
+<a class="btn btn-outline" href="lab3-network-transport-applications.html" style="margin-top: 1rem;">View Lab 3 →</a>
+</div>
+<div class="card"><div class="card-icon">⌘</div><span class="badge badge-cyan" style="width:fit-content">Lab 4</span><h3 class="card-title">Port Scanning &amp; System Vulnerability</h3><p class="card-text">Nmap host discovery, Wireshark TCP analysis, CVE research, Windows audit policies and Nessus assessment.</p><a class="btn btn-outline" href="lab4-port-scanning-vulnerabilities.html" style="margin-top:1rem">View Lab 4 →</a></div><div class="card"><div class="card-icon">🔐</div><span class="badge badge-cyan" style="width:fit-content">Lab 5</span><h3 class="card-title">Password Cracking</h3><p class="card-text">Controlled password-security experiments using synthetic accounts, DES-crypt, MD5-crypt and dictionary-based testing. Includes reported results, evidence and defensive lessons.</p><a class="btn btn-outline" href="lab5-password-cracking.html" style="margin-top:1rem">View Lab 5 →</a></div><div class="card"><div class="card-icon">🖼️</div><span class="badge badge-cyan" style="width:fit-content">Lab 6</span><h3 class="card-title">Steganography &amp; Easter Eggs</h3><p class="card-text">Hidden text in images, website transfer, antivirus observations and software Easter eggs.</p><a class="btn btn-outline" href="lab6-steganography-easter-eggs.html" style="margin-top:1rem">View Lab 6 →</a></div>
+<div class="card">
+<div class="card-icon">🧪</div>
+<span class="badge badge-red" style="width: fit-content;">Assignment 5</span>
+<h3 class="card-title">SQL Injection Lab</h3>
+<p class="card-text">A controlled lab comparing vulnerable SQL construction with secure input validation, parameterized queries, prepared statements, and protected database access.</p>
+<a class="btn btn-outline" href="sql-injection-lab.html" style="margin-top: 1rem;">View SQL Injection Lab →</a>
+</div>
+</div>
+</section>
+</main>
+<!-- ====================================================
        INTERACTIVE PROJECT MODAL (Travel Guide, Budget Buddy & Lava Leap)
        ==================================================== -->
-  <div id="project-modal" class="gotham-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="gotham-modal-dialog">
-      <button id="modal-close" class="gotham-modal-close" aria-label="Close dialog">&times;</button>
-      <h3 id="modal-title" style="font-size: 1.45rem; color: #ffffff; margin-bottom: 1.25rem;">Project Details</h3>
-      <div id="modal-body">
-        <!-- Injected via JavaScript -->
-      </div>
-    </div>
-  </div>
-
-  <!-- ====================================================
+<div aria-labelledby="modal-title" aria-modal="true" class="gotham-modal-overlay" id="project-modal" role="dialog">
+<div class="gotham-modal-dialog">
+<button aria-label="Close dialog" class="gotham-modal-close" id="modal-close">×</button>
+<h3 id="modal-title" style="font-size: 1.45rem; color: #ffffff; margin-bottom: 1.25rem;">Project Details</h3>
+<div id="modal-body">
+<!-- Injected via JavaScript -->
+</div>
+</div>
+</div>
+<!-- ====================================================
        LAVA LEAP MINI PLAYABLE DEMO
        ==================================================== -->
-  <div id="lava-demo-modal" class="gotham-modal-overlay lava-demo-overlay" role="dialog" aria-modal="true" aria-labelledby="lava-demo-title">
-    <div class="gotham-modal-dialog lava-demo-dialog">
-      <button id="lava-demo-close" class="gotham-modal-close" aria-label="Close Lava Leap demo">&times;</button>
-      <div class="lava-demo-header">
-        <div>
-          <span class="badge badge-gotham">PLAYABLE PROJECT PREVIEW</span>
-          <h3 id="lava-demo-title">Lava Leap — Mini Demo</h3>
-          <p>Jump across platforms, collect coins, and stay above the rising lava.</p>
-        </div>
-        <div class="lava-demo-stats" aria-live="polite">
-          <span>Score <strong id="lava-score">0</strong></span>
-          <span>Coins <strong id="lava-coins">0</strong></span>
-          <span>Best <strong id="lava-best">0</strong></span>
-        </div>
-      </div>
-
-      <div class="lava-game-shell">
-        <canvas id="lava-game-canvas" width="760" height="430" aria-label="Lava Leap mini game"></canvas>
-        <div id="lava-game-message" class="lava-game-message">
-          <strong>Ready?</strong>
-          <span>Use A/D or ←/→ to move. Landing on a platform makes you bounce automatically.</span>
-          <button id="lava-start-btn" type="button" class="btn-gotham-primary">Start Game</button>
-        </div>
-      </div>
-
-      <div class="lava-demo-controls" aria-label="Touch game controls">
-        <button type="button" id="lava-left-btn" aria-label="Move left">←</button>
-        <button type="button" id="lava-restart-btn">Restart</button>
-        <button type="button" id="lava-right-btn" aria-label="Move right">→</button>
-      </div>
-      <p class="lava-demo-note">This is a lightweight browser recreation inspired by the Android Studio project, built specifically for the portfolio.</p>
-    </div>
-  </div>
-
-  <!-- ====================================================
+<div aria-labelledby="lava-demo-title" aria-modal="true" class="gotham-modal-overlay lava-demo-overlay" id="lava-demo-modal" role="dialog">
+<div class="gotham-modal-dialog lava-demo-dialog">
+<button aria-label="Close Lava Leap demo" class="gotham-modal-close" id="lava-demo-close">×</button>
+<div class="lava-demo-header">
+<div>
+<span class="badge badge-gotham">PLAYABLE PROJECT PREVIEW</span>
+<h3 id="lava-demo-title">Lava Leap — Mini Demo</h3>
+<p>Jump across platforms, collect coins, and stay above the rising lava.</p>
+</div>
+<div aria-live="polite" class="lava-demo-stats">
+<span>Score <strong id="lava-score">0</strong></span>
+<span>Coins <strong id="lava-coins">0</strong></span>
+<span>Best <strong id="lava-best">0</strong></span>
+</div>
+</div>
+<div class="lava-game-shell">
+<canvas aria-label="Lava Leap mini game" height="430" id="lava-game-canvas" width="760"></canvas>
+<div class="lava-game-message" id="lava-game-message">
+<strong>Ready?</strong>
+<span>Use A/D or ←/→ to move. Landing on a platform makes you bounce automatically.</span>
+<button class="btn-gotham-primary" id="lava-start-btn" type="button">Start Game</button>
+</div>
+</div>
+<div aria-label="Touch game controls" class="lava-demo-controls">
+<button aria-label="Move left" id="lava-left-btn" type="button">←</button>
+<button id="lava-restart-btn" type="button">Restart</button>
+<button aria-label="Move right" id="lava-right-btn" type="button">→</button>
+</div>
+<p class="lava-demo-note">This is a lightweight browser recreation inspired by the Android Studio project, built specifically for the portfolio.</p>
+</div>
+</div>
+<!-- ====================================================
        SITE FOOTER
        ==================================================== -->
-  <footer class="site-footer gotham-footer">
-    <div class="container">
-      <div class="footer-grid">
-        
-        <div class="footer-col">
-          <h5 style="color: #ffffff; font-size: 1.15rem; margin-bottom: 0.4rem;">Jovens Vilbrun</h5>
-          <p style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 0.88rem; margin-bottom: 0.75rem;">
-            Information Technology &bull; Cybersecurity
+<footer class="site-footer gotham-footer">
+<div class="container">
+<div class="footer-grid">
+<div class="footer-col">
+<h5 style="color: #ffffff; font-size: 1.15rem; margin-bottom: 0.4rem;">Jovens Vilbrun</h5>
+<p style="color: var(--accent-cyan); font-family: var(--font-mono); font-size: 0.88rem; margin-bottom: 0.75rem;">
+            Information Technology • Cybersecurity
           </p>
-          <p class="footer-disclaimer" style="margin-bottom: 1rem;">
+<p class="footer-disclaimer" style="margin-bottom: 1rem;">
             Built with passion for technology and cybersecurity. Senior academic portfolio for Kean University.
           </p>
-          <!-- Social & Contact Links -->
-          <div class="footer-social-links">
-            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="GitHub Profile">
-              <span>🐙</span>
-              <span>GitHub</span>
-            </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="footer-social-btn" title="LinkedIn Profile">
-              <span>💼</span>
-              <span>LinkedIn</span>
-            </a>
-            <a href="mailto:jovens@student.kean.edu" class="footer-social-btn" title="Email Jovens">
-              <span>✉️</span>
-              <span>Email</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="footer-col">
-          <h5>Site Navigation</h5>
-          <ul>
-            <li><a href="index.html">Page 1: Home</a></li>
-            <li><a href="about.html">Page 2: About Me</a></li>
-            <li><a href="technology.html">Page 3: Technology Interests</a></li>
-            <li><a href="cybersecurity.html">Page 4: Cybersecurity Awareness</a></li>
-            <li><a href="digital-person.html">Page 5: AI Digital Person</a></li>
-            <li><a href="threat-model.html">Page 6: Threat Model</a></li>
-            <li><a href="secure-architecture.html">Page 7: Secure Web Architecture</a></li><li><a href="phishing-ml-project.html">Page 8: Phishing ML Project</a></li><li><a href="assignment6.html">Page 9: XSS Security</a></li><li><a href="assignment7.html">Page 10: DoS/DDoS &amp; Availability</a></li><li><a href="assignment8.html">Page 11: Assignment 8 - Intrusion Detection &amp; AI Control</a></li><li><a href="assignment9.html">Page 12: Assignment 9 - Phishing Research &amp; Model Comparison</a></li><li><a href="lab1-identity-security.html">Page 13: Lab 1 - Identity &amp; Security</a></li><li><a href="lab2-network-configuration.html">Page 14: Lab 2 - Network Configuration</a></li><li><a href="lab3-network-transport-applications.html">Page 15: Lab 3 - Network Transport &amp; Applications</a></li><li><a href="sql-injection-lab.html">Page 16: SQL Injection Lab</a></li>
-          </ul>
-        </div>
-
-        <div class="footer-col">
-          <h5>Privacy &amp; Security Standards</h5>
-          <ul>
-            <li><span style="color: var(--accent-emerald);">✔</span> Zero Sensitive PII Published</li>
-            <li><span style="color: var(--accent-emerald);">✔</span> Academic Open-Source Compliant</li>
-            <li><span style="color: var(--accent-emerald);">✔</span> Privacy by Design Architecture</li>
-            <li><span style="color: var(--accent-emerald);">✔</span> Client-Side Key Isolation</li>
-          </ul>
-        </div>
-
-      </div>
-
-      <div class="footer-bottom">
-        <p>&copy; <span id="current-year">2026</span> Jovens Vilbrun. All rights reserved.</p>
-        <p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-cyan);">
-          Defense Ops: Active &bull; Safe Browsing Verified
+<!-- Social & Contact Links -->
+<div class="footer-social-links">
+<a class="footer-social-btn" href="https://github.com" rel="noopener noreferrer" target="_blank" title="GitHub Profile">
+<span>🐙</span>
+<span>GitHub</span>
+</a>
+<a class="footer-social-btn" href="https://linkedin.com" rel="noopener noreferrer" target="_blank" title="LinkedIn Profile">
+<span>💼</span>
+<span>LinkedIn</span>
+</a>
+<a class="footer-social-btn" href="mailto:jovens@student.kean.edu" title="Email Jovens">
+<span>✉️</span>
+<span>Email</span>
+</a>
+</div>
+</div>
+<div class="footer-col">
+<h5>Site Navigation</h5>
+<ul>
+<li><a href="index.html">Page 1: Home</a></li>
+<li><a href="about.html">Page 2: About Me</a></li>
+<li><a href="technology.html">Page 3: Technology Interests</a></li>
+<li><a href="cybersecurity.html">Page 4: Cybersecurity Awareness</a></li>
+<li><a href="digital-person.html">Page 5: AI Digital Person</a></li>
+<li><a href="threat-model.html">Page 6: Threat Model</a></li>
+<li><a href="secure-architecture.html">Page 7: Secure Web Architecture</a></li><li><a href="phishing-ml-project.html">Page 8: Phishing ML Project</a></li><li><a href="assignment6.html">Page 9: XSS Security</a></li><li><a href="assignment7.html">Page 10: DoS/DDoS &amp; Availability</a></li><li><a href="assignment8.html">Page 11: Assignment 8 - Intrusion Detection &amp; AI Control</a></li><li><a href="assignment9.html">Page 12: Assignment 9 - Phishing Research &amp; Model Comparison</a></li><li><a href="lab1-identity-security.html">Page 13: Lab 1 - Identity &amp; Security</a></li><li><a href="lab2-network-configuration.html">Page 14: Lab 2 - Network Configuration</a></li><li><a href="lab3-network-transport-applications.html">Page 15: Lab 3 - Network Transport &amp; Applications</a></li><li><a href="sql-injection-lab.html">Page 16: SQL Injection Lab</a></li>
+</ul>
+</div>
+<div class="footer-col">
+<h5>Privacy &amp; Security Standards</h5>
+<ul>
+<li><span style="color: var(--accent-emerald);">✔</span> Zero Sensitive PII Published</li>
+<li><span style="color: var(--accent-emerald);">✔</span> Academic Open-Source Compliant</li>
+<li><span style="color: var(--accent-emerald);">✔</span> Privacy by Design Architecture</li>
+<li><span style="color: var(--accent-emerald);">✔</span> Client-Side Key Isolation</li>
+</ul>
+</div>
+</div>
+<div class="footer-bottom">
+<p>© <span id="current-year">2026</span> Jovens Vilbrun. All rights reserved.</p>
+<p style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-cyan);">
+          Defense Ops: Active • Safe Browsing Verified
         </p>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ====================================================
+</div>
+</div>
+</footer>
+<!-- ====================================================
        FLOATING AI CHATBOT WIDGET (Jovens AI)
        ==================================================== -->
-  
-
-  
-
-  <!-- Scripts -->
-  <script src="js/themes.js"></script>
-  <script src="js/knowledge.js"></script>
-  <script src="js/main.js"></script>
-  <script src="js/music-center.js"></script>
+<!-- Scripts -->
+<script src="js/themes.js"></script>
+<script src="js/knowledge.js"></script>
+<script src="js/main.js"></script>
+<script src="js/music-center.js"></script>
 <script src="js/assistant-course-data.js"></script><script src="js/assistant-engine.js"></script><script src="js/chatbot.js"></script>
 </body>
 </html>

@@ -21,17 +21,17 @@
 <li><a href="technology.html">Technology</a></li>
 <li><a href="cybersecurity.html">Cybersecurity</a></li>
 <li><a href="digital-person.html">AI Digital Person</a></li>
-<li><a href="threat-model.html">Threat Model</a></li>
-<li><a href="secure-architecture.html">Secure Architecture</a></li>
-<li><a href="phishing-ml-project.html">Phishing ML</a></li>
+<li><a href="threat-model.html">Assignment 2 – Threat Modeling</a></li>
+<li><a href="secure-architecture.html">Assignment 3 – Secure Web Architecture</a></li>
+<li><a href="phishing-ml-project.html">Assignment 5 – Kaggle Project</a></li>
 <li><a href="assignment6.html">Cross-Site Scripting (XSS) Security</a></li>
 <li><a href="assignment7.html">DoS/DDoS &amp; Availability</a></li>
 <li><a class="active" href="assignment8.html">Intrusion Detection &amp; AI Control</a></li>
-<li><a href="assignment9.html">Assignment 9 Research</a></li><li><a href="assignment10.html">Assignment 10 Evaluation</a></li><li><a href="assignment11.html">Assignment 11 Research Paper</a></li><li><a href="assignment12.html">Assignment 12 Final Project</a></li>
+<li><a href="assignment9.html">Assignment 9 Research</a></li><li><a href="assignment10.html">Assignment 10 Evaluation</a></li><li><a href="assignment11.html">Assignment 11 Research Paper</a></li><li><a href="assignment12.html">Assignment 12 Final Project</a></li><li><a href="links.html">Links</a></li>
 <li><a href="lab1-identity-security.html">Lab 1: Identity &amp; Security</a></li>
-        <li><a href="lab2-network-configuration.html">Lab 2: Network Configuration</a></li><li><a href="lab3-network-transport-applications.html">Lab 3: Network Transport &amp; Apps</a></li><li><a href="lab4-port-scanning-vulnerabilities.html">Lab 4: Port Scanning</a></li><li><a href="lab5-password-cracking.html">Lab 5: Password Cracking</a></li><li><a href="lab6-steganography-easter-eggs.html">Lab 6: Steganography &amp; Easter Eggs</a></li>
-<li><a href="sql-injection-lab.html">SQL Injection Lab</a></li>
-</ul></nav>
+<li><a href="lab2-network-configuration.html">Lab 2: Network Configuration</a></li><li><a href="lab3-network-transport-applications.html">Lab 3: Network Transport &amp; Apps</a></li><li><a href="lab4-port-scanning-vulnerabilities.html">Lab 4: Port Scanning</a></li><li><a href="lab5-password-cracking.html">Lab 5: Password Cracking</a></li><li><a href="lab6-steganography-easter-eggs.html">Lab 6: Steganography &amp; Easter Eggs</a></li>
+<li><a href="sql-injection-lab.html">Assignment 5 – SQL Injection Lab</a></li>
+<li><a href="links.html#course-assignments">Assignments 1–5</a></li></ul></nav>
 </div>
 </header>
 <div aria-hidden="true" class="gotham-fullpage-backdrop">
@@ -103,7 +103,7 @@
 <div class="section-headline"><span class="badge badge-purple">Voice-Controlled Music</span><h2>Jovens AI Music Center</h2></div>
 <p class="card-text">Jovens AI can directly control the original website instrumental below with commands such as <strong>“Play music,” “Pause music,” “Stop music,” “Volume up,”</strong> and <strong>“Volume down.”</strong> The Spotify library lets Jovens AI load a specific requested song into the official Spotify player.</p>
 <div class="a8-music-demo">
-<div class="a8-music-orb" aria-hidden="true"><span>♪</span></div>
+<div aria-hidden="true" class="a8-music-orb"><span>♪</span></div>
 <div class="a8-music-demo-copy">
 <span class="badge badge-cyan">WEBSITE AUDIO</span>
 <h3>Cyber Pulse</h3>
@@ -116,34 +116,33 @@
 <button id="jovens-music-volume-up" type="button">🔊 Volume Up</button>
 </div>
 <p class="a8-music-status" id="jovens-demo-audio-status">Ready: Cyber Pulse</p>
-<audio id="jovens-demo-audio" preload="metadata" loop><source src="audio/cyber-pulse-original.mp3" type="audio/mpeg"/></audio>
+<audio id="jovens-demo-audio" loop="" preload="metadata"><source src="audio/cyber-pulse-original.mp3" type="audio/mpeg"/></audio>
 </div>
 </div>
 <div class="a8-spotify-layout">
 <div class="a8-track-panel">
 <div class="a8-track-panel-head"><span class="badge badge-cyan">SPOTIFY LIBRARY</span><h3>Choose a song</h3></div>
 <div class="a8-track-grid">
-<button type="button" data-music-track="give-me-mercy"><strong>Give Me Mercy</strong><span>The Weeknd</span></button>
-<button type="button" data-music-track="one-more-time"><strong>One More Time</strong><span>Daft Punk</span></button>
-<button type="button" data-music-track="mewtwo"><strong>mewtwo</strong><span>Ken Carson</span></button>
-<button type="button" data-music-track="wake-me-up"><strong>Wake Me Up</strong><span>The Weeknd feat. Justice</span></button>
-<button type="button" data-music-track="let-it-happen"><strong>Let It Happen</strong><span>Tame Impala</span></button>
-<button type="button" data-music-track="wait"><strong>Wait</strong><span>Maroon 5</span></button>
-<button type="button" data-music-track="alexa-loves-it"><strong>Alexa Loves It</strong><span>Tory Lanez</span></button>
-<button type="button" data-music-track="sweet-home"><strong>Sweet Home</strong><span>Don Toliver</span></button>
-<button type="button" data-music-track="durango"><strong>Durango</strong><span>Pz'</span></button>
-<button type="button" data-music-track="nangs"><strong>Nangs</strong><span>Tame Impala</span></button>
+<button data-music-track="give-me-mercy" type="button"><strong>Give Me Mercy</strong><span>The Weeknd</span></button>
+<button data-music-track="one-more-time" type="button"><strong>One More Time</strong><span>Daft Punk</span></button>
+<button data-music-track="mewtwo" type="button"><strong>mewtwo</strong><span>Ken Carson</span></button>
+<button data-music-track="wake-me-up" type="button"><strong>Wake Me Up</strong><span>The Weeknd feat. Justice</span></button>
+<button data-music-track="let-it-happen" type="button"><strong>Let It Happen</strong><span>Tame Impala</span></button>
+<button data-music-track="wait" type="button"><strong>Wait</strong><span>Maroon 5</span></button>
+<button data-music-track="alexa-loves-it" type="button"><strong>Alexa Loves It</strong><span>Tory Lanez</span></button>
+<button data-music-track="sweet-home" type="button"><strong>Sweet Home</strong><span>Don Toliver</span></button>
+<button data-music-track="durango" type="button"><strong>Durango</strong><span>Pz'</span></button>
+<button data-music-track="nangs" type="button"><strong>Nangs</strong><span>Tame Impala</span></button>
 </div>
 </div>
 <div class="a8-spotify-player-card">
 <div class="a8-now-playing"><span>Loaded in Spotify</span><strong id="jovens-spotify-now-title">Give Me Mercy</strong><small id="jovens-spotify-now-artist">The Weeknd</small></div>
-<iframe id="jovens-spotify-player" title="Spotify music player" src="https://open.spotify.com/embed/track/3qGiNlNOuGjVocanXiM7mB?utm_source=generator&theme=0" width="100%" height="352" frameborder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-<a id="jovens-spotify-open-link" class="a8-spotify-link" href="https://open.spotify.com/track/3qGiNlNOuGjVocanXiM7mB" target="_blank" rel="noopener noreferrer">Open this song in Spotify ↗</a>
+<iframe allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen="" frameborder="0" height="352" id="jovens-spotify-player" loading="lazy" src="https://open.spotify.com/embed/track/3qGiNlNOuGjVocanXiM7mB?utm_source=generator&amp;theme=0" title="Spotify music player" width="100%"></iframe>
+<a class="a8-spotify-link" href="https://open.spotify.com/track/3qGiNlNOuGjVocanXiM7mB" id="jovens-spotify-open-link" rel="noopener noreferrer" target="_blank">Open this song in Spotify ↗</a>
 <p class="a8-spotify-note">Jovens AI can load a requested Spotify song into this player. Playback inside Spotify is started with Spotify's own Play control.</p>
 </div>
 </div>
 </section>
-
 <section class="card a8-section reveal-on-scroll" id="training-video">
 <div class="section-headline"><span class="badge badge-red">Voice-Controlled Media</span><h2>Cybersecurity Training Video</h2></div>
 <p class="card-text">This is the AI-generated “Cyber Siege” movie from Assignment 7. Jovens AI can start or pause it through a typed or spoken command on this page.</p>
@@ -195,15 +194,9 @@
 </details>
 </div>
 </section>
-
-
-
-
 </div>
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-bottom"><p>© <span id="current-year">2026</span> Jovens Vilbrun. All rights reserved.</p><p style="font-family:var(--font-mono);font-size:.8rem;color:var(--accent-cyan);">Assignment 8 • Intrusion Detection • Jovens AI</p></div></div></footer>
-
-
 <script src="js/themes.js"></script>
 <script src="js/knowledge.js"></script>
 <script src="js/main.js"></script>
